@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Navbar } from './components/Navbar';
+import { Navbar, getLocalizedPath } from './components/Navbar';
 import { HeroInput } from './components/HeroInput';
 import { MediaResultCard } from './components/MediaResultCard';
 import { HowItWorksSteps } from './components/HowItWorksSteps';
@@ -22,57 +22,64 @@ import { TermsView } from './components/TermsView';
 import { PrivacyView } from './components/PrivacyView';
 import { Language, ActiveTab, TweetMediaData, MediaFormat, DownloadHistoryItem, ThemeMode } from './types';
 import { extractMedia } from './services/mediaExtractor';
+import { updatePageSeo } from './utils/seo';
+import { PlatformSlug } from './data/platforms';
 
-const TAB_PATHS: Record<ActiveTab, string> = {
-  home: '/',
-  mp3: '/mp3',
-  batch: '/batch',
-  guides: '/guides',
-  faq: '/faq',
-  history: '/history',
-  instagram: '/instagram-video-downloader',
-  facebook: '/facebook-video-downloader',
-  tiktok: '/tiktok-downloader',
-  threads: '/threads-downloader',
-  youtube: '/youtube-video-downloader',
-  blog: '/blog',
-  admin: '/admin',
-  terms: '/terms',
-  privacy: '/privacy',
-};
+export function parseRoute(pathname: string): { lang: Language; tab: ActiveTab; blogSlug?: string } {
+  const trimmed = pathname.replace(/\/+$/, '') || '/';
+  const langMatch = trimmed.match(/^\/(fr|es|ar)(\/.*)?$/i);
 
-function blogSlugFromPath(pathname: string): string | undefined {
-  const match = pathname.match(/^\/blog\/([^/]+)\/?$/i);
-  if (!match) return undefined;
-  try { return decodeURIComponent(match[1]); } catch { return undefined; }
-}
+  let lang: Language = 'en';
+  let cleanPath = trimmed;
 
-function tabFromPath(pathname: string): ActiveTab {
-  const path = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  if (path === '/blog' || path.startsWith('/blog/')) return 'blog';
-  const routeTabs: Record<string, ActiveTab> = Object.fromEntries(
-    Object.entries(TAB_PATHS).map(([tab, route]) => [route, tab as ActiveTab]),
-  );
-  // Accept the short legacy platform routes as aliases while writing canonical paths.
-  routeTabs['/x-video-downloader'] = 'home';
-  routeTabs['/instagram'] = 'instagram';
-  routeTabs['/facebook'] = 'facebook';
-  routeTabs['/tiktok'] = 'tiktok';
-  routeTabs['/threads'] = 'threads';
-  routeTabs['/youtube'] = 'youtube';
-  routeTabs['/terms-of-service'] = 'terms';
-  routeTabs['/privacy-policy'] = 'privacy';
-  return routeTabs[path] || 'home';
+  if (langMatch) {
+    lang = langMatch[1].toLowerCase() as Language;
+    cleanPath = (langMatch[2] || '/').replace(/\/+$/, '') || '/';
+  }
+
+  // Blog slug match
+  const blogMatch = cleanPath.match(/^\/blog\/([^/]+)\/?$/i);
+  if (blogMatch) {
+    let slug = blogMatch[1];
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {
+      // fallback
+    }
+    return { lang, tab: 'blog', blogSlug: slug };
+  }
+
+  if (cleanPath === '/blog') return { lang, tab: 'blog' };
+  if (cleanPath === '/x-video-downloader') return { lang, tab: 'x' };
+  if (cleanPath === '/tiktok-video-downloader' || cleanPath === '/tiktok-downloader' || cleanPath === '/tiktok') return { lang, tab: 'tiktok' };
+  if (cleanPath === '/threads-video-downloader' || cleanPath === '/threads-downloader' || cleanPath === '/threads') return { lang, tab: 'threads' };
+  if (cleanPath === '/instagram-video-downloader' || cleanPath === '/instagram') return { lang, tab: 'instagram' };
+  if (cleanPath === '/facebook-video-downloader' || cleanPath === '/facebook') return { lang, tab: 'facebook' };
+  if (cleanPath === '/youtube-video-downloader' || cleanPath === '/youtube') return { lang, tab: 'youtube' };
+  if (cleanPath === '/guides') return { lang, tab: 'guides' };
+  if (cleanPath === '/privacy' || cleanPath === '/privacy-policy') return { lang, tab: 'privacy' };
+  if (cleanPath === '/terms' || cleanPath === '/terms-of-service') return { lang, tab: 'terms' };
+  if (cleanPath === '/history') return { lang, tab: 'history' };
+  if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) return { lang, tab: 'admin' };
+  if (cleanPath === '/mp3') return { lang, tab: 'mp3' };
+
+  return { lang, tab: 'home' };
 }
 
 export default function App() {
+  const initialRoute = parseRoute(window.location.pathname);
+
   const [currentLang, setCurrentLang] = useState<Language>(() => {
+    if (initialRoute.lang !== 'en') return initialRoute.lang;
     const saved = localStorage.getItem('viralx_lang');
     if (saved === 'en' || saved === 'fr' || saved === 'es' || saved === 'ar') {
       return saved;
     }
     return 'en';
   });
+
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
+  const [blogSlug, setBlogSlug] = useState<string | undefined>(initialRoute.blogSlug);
 
   // Theme mode: 'system' | 'dark' | 'light'
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
@@ -108,17 +115,8 @@ export default function App() {
     return () => mediaQuery.removeEventListener('change', handleSystemChange);
   }, []);
 
-  // Compute resolved dark mode boolean based on selection and system preference
   const isDark = themeMode === 'system' ? systemIsDark : themeMode === 'dark';
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() => tabFromPath(window.location.pathname));
-  const [blogSlug, setBlogSlug] = useState<string | undefined>(() => blogSlugFromPath(window.location.pathname));
-  const [addressBarUrl] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-    const blocked = new Set(['guides', 'history', 'instagram', 'tiktok', 'facebook', 'threads', 'mp3', 'batch', 'faq', 'blog', 'admin', 'terms', 'privacy', 'terms-of-service', 'privacy-policy', 'x-video-downloader', 'instagram-video-downloader', 'facebook-video-downloader', 'tiktok-downloader', 'threads-downloader']);
-    const match = path.match(/^([^/]+)\/status\/(\d+)$/i);
-    return match && !blocked.has(match[1].toLowerCase()) ? `https://x.com/${match[1]}/status/${match[2]}` : '';
-  });
   const [analyzedMedia, setAnalyzedMedia] = useState<TweetMediaData | null>(null);
   const [extractError, setExtractError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -145,102 +143,72 @@ export default function App() {
   });
 
   const history = localHistory;
-
   const [platformRoute, setPlatformRoute] = useState<{ url: string; nonce: number } | null>(null);
-  const activeTabRef = useRef(activeTab);
 
+  // Navigate path helper
   const navigateToPath = useCallback((path: string, replace = false) => {
     const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (currentPath !== path) window.history[replace ? 'replaceState' : 'pushState']({}, '', path);
-    activeTabRef.current = 'blog';
-    setActiveTab('blog');
-    setBlogSlug(blogSlugFromPath(path));
+    if (currentPath !== path) {
+      window.history[replace ? 'replaceState' : 'pushState']({}, '', path);
+    }
+    const route = parseRoute(path);
+    setActiveTab(route.tab);
+    setBlogSlug(route.blogSlug);
+    setCurrentLang(route.lang);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  // Navigate tab helper
   const navigateToTab = useCallback((tab: ActiveTab, replace = false) => {
-    const path = TAB_PATHS[tab];
+    const targetPath = getLocalizedPath(tab, currentLang);
     const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (currentPath !== path) {
-      window.history[replace ? 'replaceState' : 'pushState']({ tab }, '', path);
+    if (currentPath !== targetPath) {
+      window.history[replace ? 'replaceState' : 'pushState']({ tab }, '', targetPath);
     }
-    activeTabRef.current = tab;
     setActiveTab(tab);
     setBlogSlug(undefined);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentLang]);
+
+  // Handle language change
+  const handleLanguageChange = useCallback((newLang: Language) => {
+    setCurrentLang(newLang);
+    const targetPath = getLocalizedPath(activeTab, newLang);
+    const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (currentPath !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+  }, [activeTab]);
+
+  // Handle Popstate (Back/Forward in browser)
+  useEffect(() => {
+    const handlePopState = () => {
+      cancelInFlight();
+      setAnalyzedMedia(null);
+      setExtractError(null);
+      const route = parseRoute(window.location.pathname);
+      setActiveTab(route.tab);
+      setBlogSlug(route.blogSlug);
+      setCurrentLang(route.lang);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Update SEO tags & Structured Data
   useEffect(() => {
-    const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-    const titles: Record<string, { title: string; description: string }> = {
-      '/instagram-video-downloader': {
-        title: 'Instagram Video Downloader | DownMyVid',
-        description: 'Download public Instagram Reels and video posts as MP4 files. No sign-up required.',
-      },
-      '/facebook-video-downloader': {
-        title: 'Facebook Video Downloader | DownMyVid',
-        description: 'Download public Facebook videos and Reels as MP4 files. No sign-up required.',
-      },
-      '/blog': {
-        title: 'DownMyVid Blog | AI, Gaming & Internet News',
-        description: 'News, explainers, and practical guides about AI, gaming, creator tools, and the internet.',
-      },
-      '/admin': { title: 'Blog Admin | DownMyVid', description: 'Private DownMyVid blog publishing dashboard.' },
-      '/x-video-downloader': {
-        title: 'X Video Downloader | DownMyVid',
-        description: 'Download public X/Twitter videos in the formats offered by the source.',
-      },
-      '/terms': {
-        title: 'Terms of Service | DownMyVid',
-        description: 'Terms and conditions for using DownMyVid public video downloader services.',
-      },
-      '/privacy': {
-        title: 'Privacy Policy | DownMyVid',
-        description: 'Learn about DownMyVid zero-tracking, zero-logs privacy-first commitment.',
-      },
-    };
-    const tabMetadata: Partial<Record<ActiveTab, { title: string; description: string }>> = {
-      home: {
-        title: 'X Video Downloader | DownMyVid',
-        description: 'Download public X/Twitter videos in the formats offered by the source.',
-      },
-      instagram: titles['/instagram-video-downloader'],
-      facebook: titles['/facebook-video-downloader'],
-      tiktok: titles['/tiktok-downloader'],
-      threads: titles['/threads-downloader'],
-      guides: titles['/guides'],
-      faq: titles['/faq'],
-      terms: titles['/terms'],
-      privacy: titles['/privacy'],
-    };
-    const blogSlug = blogSlugFromPath(window.location.pathname);
-    const metadata = blogSlug
-      ? { title: 'Blog Article | DownMyVid', description: 'News, guides, and stories from the DownMyVid blog.' }
-      : titles[path] || tabMetadata[activeTab] || {
-        title: 'DownMyVid | Download Public Social Videos',
-        description: 'Download public videos from X, Instagram, and Facebook as MP4 files. Free and no sign-up required.',
-      };
-    document.title = metadata.title;
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) {
-      description = document.createElement('meta');
-      description.setAttribute('name', 'description');
-      document.head.appendChild(description);
-    }
-    description.setAttribute('content', metadata.description);
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `https://downmyvid.com${path || '/'}`);
-    let robots = document.querySelector('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement('meta');
-      robots.setAttribute('name', 'robots');
-      document.head.appendChild(robots);
-    }
-    robots.setAttribute('content', activeTab === 'admin' || window.location.pathname.startsWith('/admin') ? 'noindex,nofollow' : 'index,follow');
-  }, [activeTab, blogSlug]);
+    const isPlatform = (activeTab === 'x' || activeTab === 'tiktok' || activeTab === 'instagram' || activeTab === 'facebook' || activeTab === 'youtube' || activeTab === 'threads')
+      ? (activeTab as PlatformSlug)
+      : undefined;
+
+    updatePageSeo({
+      activeTab,
+      lang: currentLang,
+      platformSlug: isPlatform,
+    });
+  }, [activeTab, currentLang, blogSlug]);
 
   const cancelInFlight = useCallback(() => {
     abortControllerRef.current?.abort();
@@ -256,32 +224,13 @@ export default function App() {
     setPlatformRoute(null);
   }, [cancelInFlight]);
 
-  useEffect(() => {
-    if (!addressBarUrl) return;
-    navigateToTab('home', true);
-    window.setTimeout(() => handleAnalyze(addressBarUrl), 0);
-  }, [addressBarUrl]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      resetExtractionState();
-      const tab = tabFromPath(window.location.pathname);
-      activeTabRef.current = tab;
-      setActiveTab(tab);
-      setBlogSlug(blogSlugFromPath(window.location.pathname));
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, [resetExtractionState]);
-
-  const handlePlatformDetected = (platform: 'tiktok' | 'instagram' | 'facebook' | 'threads' | 'youtube', detectedUrl: string) => {
+  const handlePlatformDetected = (platform: 'x' | 'tiktok' | 'instagram' | 'facebook' | 'threads' | 'youtube', detectedUrl: string) => {
     cancelInFlight();
     setAnalyzedMedia(null);
     setExtractError(null);
     const clean = detectedUrl.trim();
     setPlatformRoute(clean ? { url: clean, nonce: ++routeNonceRef.current } : null);
     navigateToTab(platform);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Sync Dark Mode class and data attributes on html document root element
@@ -313,7 +262,7 @@ export default function App() {
     try {
       localStorage.setItem('viralx_history', JSON.stringify(history));
     } catch {
-      // Storage quota or disabled
+      // Storage quota
     }
   }, [history]);
 
@@ -324,7 +273,7 @@ export default function App() {
     };
   }, []);
 
-  // Handle URL analysis with real extraction and race-condition protection
+  // Handle URL analysis
   const handleAnalyze = async (url: string) => {
     cancelInFlight();
     setAnalyzedMedia(null);
@@ -341,23 +290,7 @@ export default function App() {
       if (controller.signal.aborted || requestId !== requestCounterRef.current) {
         return;
       }
-
-      let preparedResult = result;
-      if (activeTab === 'mp3' && result.formats.some((f) => f.type === 'audio')) {
-        const audioFormats = result.formats
-          .filter((f) => f.type === 'audio')
-          .sort((a, b) => (a.format === 'MP3' ? -1 : b.format === 'MP3' ? 1 : 0))
-          .map((f, idx) => ({ ...f, isPopular: idx === 0 }));
-        const otherFormats = result.formats
-          .filter((f) => f.type !== 'audio')
-          .map((f) => ({ ...f, isPopular: false }));
-        preparedResult = {
-          ...result,
-          formats: [...audioFormats, ...otherFormats],
-        };
-      }
-
-      setAnalyzedMedia(preparedResult);
+      setAnalyzedMedia(result);
       setTimeout(() => {
         const previewElement = document.getElementById('media-preview-anchor');
         if (previewElement) {
@@ -377,7 +310,6 @@ export default function App() {
     }
   };
 
-  // Handle saving a download event to user's history
   const handleSaveDownload = (media: TweetMediaData, format: MediaFormat) => {
     const newItem: DownloadHistoryItem = {
       id: `${media.id}_${format.id}_${Date.now()}`,
@@ -402,7 +334,6 @@ export default function App() {
   const handleSelectTool = (tab: ActiveTab) => {
     resetExtractionState();
     navigateToTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenQr = (url: string, title: string) => {
@@ -415,15 +346,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f9f9] dark:bg-[#000000] text-[#0f1419] dark:text-[#f7f9f9] selection:bg-[#1d9bf0] selection:text-white transition-colors duration-200">
-      {/* Pinned Top Navigation Bar with System/Dark/Light Mode & Flag Icons */}
+      {/* Pinned Top Navigation Bar with Flag Icons & Accessible Text */}
       <Navbar
         currentLang={currentLang}
-        onLanguageChange={setCurrentLang}
+        onLanguageChange={handleLanguageChange}
         activeTab={activeTab}
         onTabChange={(tab) => {
           resetExtractionState();
           navigateToTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         savedCount={history.length}
         themeMode={themeMode}
@@ -439,7 +369,6 @@ export default function App() {
             onBackToHome={() => {
               resetExtractionState();
               navigateToTab('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
         ) : activeTab === 'privacy' ? (
@@ -448,15 +377,17 @@ export default function App() {
             onBackToHome={() => {
               resetExtractionState();
               navigateToTab('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
         ) : activeTab === 'blog' ? (
           <BlogView
             slug={blogSlug}
             currentLang={currentLang}
-            onBack={() => navigateToPath('/blog')}
-            onOpenPost={(slug) => navigateToPath(`/blog/${encodeURIComponent(slug)}`)}
+            onBack={() => navigateToPath(getLocalizedPath('blog', currentLang))}
+            onOpenPost={(slug) => {
+              const prefix = currentLang === 'en' ? '' : `/${currentLang}`;
+              navigateToPath(`${prefix}/blog/${encodeURIComponent(slug)}`);
+            }}
           />
         ) : activeTab === 'admin' ? (
           <BlogAdminView currentLang={currentLang} />
@@ -466,7 +397,6 @@ export default function App() {
             onBackToHome={() => {
               resetExtractionState();
               navigateToTab('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
         ) : activeTab === 'history' ? (
@@ -476,11 +406,11 @@ export default function App() {
             onSelectUrl={(url) => {
               setPlatformRoute(null);
               navigateToTab('home');
-              handleAnalyze(url);
+              if (url) handleAnalyze(url);
             }}
             currentLang={currentLang}
           />
-        ) : activeTab === 'instagram' || activeTab === 'tiktok' || activeTab === 'facebook' || activeTab === 'threads' || activeTab === 'youtube' ? (
+        ) : activeTab === 'x' || activeTab === 'instagram' || activeTab === 'tiktok' || activeTab === 'facebook' || activeTab === 'threads' || activeTab === 'youtube' ? (
           <PlatformDownloaderView
             platformSlug={activeTab}
             currentLang={currentLang}
@@ -488,14 +418,14 @@ export default function App() {
             onSaveDownload={handleSaveDownload}
             onSelectPlatform={(slug) => {
               resetExtractionState();
-              navigateToTab(slug);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (slug === 'home') navigateToTab('home');
+              else navigateToTab(slug);
             }}
             initialRoute={platformRoute}
           />
         ) : (
           <>
-            {/* Hero Input Area (Video Downloader or MP3 Mode) */}
+            {/* Universal Multi-Platform Hero Input Area */}
             <HeroInput
               currentLang={currentLang}
               activeTab={activeTab}
@@ -519,7 +449,7 @@ export default function App() {
               )}
             </div>
 
-            {/* Step-by-Step Educational Guides */}
+            {/* Universal Step-by-Step Educational Guides */}
             <HowItWorksSteps currentLang={currentLang} />
 
             {/* Technical Specifications Engine */}
@@ -537,14 +467,13 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer with Country Flags for Regional Languages */}
+      {/* Footer with Regional Language Links and Canonical URLs */}
       <Footer
         currentLang={currentLang}
-        onLanguageChange={setCurrentLang}
+        onLanguageChange={handleLanguageChange}
         onSelectTab={(tab) => {
           resetExtractionState();
           navigateToTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
 

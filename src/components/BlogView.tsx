@@ -1,5 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Calendar, Image as ImageIcon, LoaderCircle } from 'lucide-react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
+import {
+  ArrowLeft,
+  Calendar,
+  Image as ImageIcon,
+  LoaderCircle,
+  Search,
+  User,
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  BookOpen,
+} from 'lucide-react';
 import { BlogPost } from '../data/blog';
 import { getPublishedPost, listPublishedPosts } from '../services/blogService';
 import { MarkdownContent } from './MarkdownContent';
@@ -7,14 +19,87 @@ import { BlogCommentSection } from './BlogCommentSection';
 import { Language } from '../types';
 import { blogCopy } from '../data/blogCopy';
 
-interface BlogViewProps { slug?: string; currentLang: Language; onBack: () => void; onOpenPost: (slug: string) => void; }
+interface BlogViewProps {
+  slug?: string;
+  currentLang: Language;
+  onBack: () => void;
+  onOpenPost: (slug: string) => void;
+}
 
 const rtl = (language: Language) => language === 'ar';
 
 function dateLabel(value: string) {
   if (!value) return '';
   const date = new Date(value);
-  return Number.isFinite(date.getTime()) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+  return Number.isFinite(date.getTime())
+    ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
+}
+
+function getReadingTime(text: string): string {
+  const words = text ? text.trim().split(/\s+/).length : 0;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
+
+function getContextualCta(post: BlogPost): { title: string; desc: string; buttonText: string; url: string } {
+  const content = `${post.slug} ${post.title} ${post.category}`.toLowerCase();
+
+  if (content.includes('tiktok') || content.includes('tik tok')) {
+    return {
+      title: 'Download TikTok Videos Without Watermark',
+      desc: 'Save public TikTok videos, sounds, and viral clips in original 1080p Full HD MP4 directly to your device.',
+      buttonText: 'Open TikTok Downloader',
+      url: '/tiktok-video-downloader',
+    };
+  }
+  if (content.includes('youtube') || content.includes('shorts')) {
+    return {
+      title: 'Download YouTube Videos & Shorts in HD',
+      desc: 'Extract YouTube Shorts, videos up to 1080p, and high-bitrate MP3 audio without installing apps.',
+      buttonText: 'Open YouTube Downloader',
+      url: '/youtube-video-downloader',
+    };
+  }
+  if (content.includes('instagram') || content.includes('reels')) {
+    return {
+      title: 'Download Instagram Reels & Stories in HD',
+      desc: 'Save Instagram Reels, video carousels, and public stories in crisp MP4 video quality instantly.',
+      buttonText: 'Open Instagram Downloader',
+      url: '/instagram-video-downloader',
+    };
+  }
+  if (content.includes('facebook') || content.includes('fb')) {
+    return {
+      title: 'Download Facebook Videos & Watch Clips',
+      desc: 'Extract public Facebook videos and Reels in 1080p Full HD or convert directly to MP3 audio.',
+      buttonText: 'Open Facebook Downloader',
+      url: '/facebook-video-downloader',
+    };
+  }
+  if (content.includes('threads')) {
+    return {
+      title: 'Download Threads Videos & Media',
+      desc: 'Download clean, watermark-free MP4 videos and voice clips directly from Threads posts.',
+      buttonText: 'Open Threads Downloader',
+      url: '/threads-video-downloader',
+    };
+  }
+  if (content.includes('x') || content.includes('twitter') || content.includes('tweet') || content.includes('spaces')) {
+    return {
+      title: 'Download X (Twitter) Videos & GIFs',
+      desc: 'Save public X video tweets, looping GIFs, and podcast spaces in original MP4 quality.',
+      buttonText: 'Open X / Twitter Downloader',
+      url: '/x-video-downloader',
+    };
+  }
+
+  return {
+    title: 'Download Any Social Video in Seconds',
+    desc: 'Free, fast, watermark-free video downloader for TikTok, YouTube, Instagram, X, Facebook, and Threads.',
+    buttonText: 'Start Downloading Free',
+    url: '/',
+  };
 }
 
 export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, onOpenPost }) => {
@@ -24,60 +109,552 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Search & Filtering state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [pageSize, setPageSize] = useState<number>(10);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    setLoading(true); setError(null); setPost(null); setPosts([]);
-    const task = slug ? getPublishedPost(slug).then(setPost) : listPublishedPosts().then(setPosts);
-    task.catch((err) => setError(err instanceof Error ? err.message : 'Unable to load the blog right now.')).finally(() => setLoading(false));
+    let isCancelled = false;
+    setLoading(true);
+    setError(null);
+    setPost(null);
+
+    if (slug) {
+      getPublishedPost(slug)
+        .then((found) => {
+          if (!isCancelled) {
+            setPost(found);
+            // Also fetch all posts for related posts module
+            listPublishedPosts().then((all) => {
+              if (!isCancelled) setPosts(all);
+            });
+          }
+        })
+        .catch((err) => {
+          if (!isCancelled) setError(err instanceof Error ? err.message : 'Unable to load post.');
+        })
+        .finally(() => {
+          if (!isCancelled) setLoading(false);
+        });
+    } else {
+      listPublishedPosts()
+        .then((all) => {
+          if (!isCancelled) setPosts(all);
+        })
+        .catch((err) => {
+          if (!isCancelled) setError(err instanceof Error ? err.message : 'Unable to load blog.');
+        })
+        .finally(() => {
+          if (!isCancelled) setLoading(false);
+        });
+    }
+
+    return () => {
+      isCancelled = true;
+    };
   }, [slug]);
 
+  // Handle meta tags & noindex for missing post
   useEffect(() => {
-    if (!slug || !post) return;
-    document.title = `${post.title} | DownMyVid Blog`;
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute('content', post.excerpt);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://downmyvid.com/blog/${encodeURIComponent(post.slug)}`);
-    let socialTitle = document.querySelector('meta[property="og:title"]');
-    if (socialTitle) socialTitle.setAttribute('content', `${post.title} | DownMyVid Blog`);
-    let socialDescription = document.querySelector('meta[property="og:description"]');
-    if (socialDescription) socialDescription.setAttribute('content', post.excerpt);
-    let socialImage = document.querySelector('meta[property="og:image"]');
-    if (socialImage && post.imageUrl) socialImage.setAttribute('content', post.imageUrl);
-  }, [slug, post]);
+    if (!slug) return;
 
-  if (loading) return <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-5xl mx-auto px-4 py-20 text-center"><LoaderCircle className="w-8 h-8 animate-spin mx-auto text-[#1d9bf0]" /></section>;
-  if (error) return <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-20 text-center"><p className="text-red-600">{error}</p><button onClick={onBack} className="mt-5 text-[#1d9bf0] font-bold">{copy.back}</button></section>;
+    if (!loading && !post) {
+      document.title = 'Page Not Found | DownMyVid';
+      let metaRobots = document.querySelector('meta[name="robots"]');
+      if (!metaRobots) {
+        metaRobots = document.createElement('meta');
+        metaRobots.setAttribute('name', 'robots');
+        document.head.appendChild(metaRobots);
+      }
+      metaRobots.setAttribute('content', 'noindex, nofollow');
+      return;
+    }
 
+    if (post) {
+      document.title = `${post.title} | DownMyVid Blog`;
+      const description = document.querySelector('meta[name="description"]');
+      description?.setAttribute('content', post.excerpt);
+
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', `https://downmyvid.com/blog/${encodeURIComponent(post.slug)}`);
+
+      let socialTitle = document.querySelector('meta[property="og:title"]');
+      if (socialTitle) socialTitle.setAttribute('content', `${post.title} | DownMyVid Blog`);
+      let socialDescription = document.querySelector('meta[property="og:description"]');
+      if (socialDescription) socialDescription.setAttribute('content', post.excerpt);
+      let socialImage = document.querySelector('meta[property="og:image"]');
+      if (socialImage && post.imageUrl) socialImage.setAttribute('content', post.imageUrl);
+
+      // Remove noindex if present on successful load
+      const robots = document.querySelector('meta[name="robots"]');
+      if (robots && robots.getAttribute('content') === 'noindex, nofollow') {
+        robots.remove();
+      }
+    }
+  }, [slug, post, loading]);
+
+  // Close search suggestions on outside click
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  // Compute categories
+  const categories = useMemo(() => {
+    const cats = new Set<string>();
+    posts.forEach((p) => {
+      if (p.category && p.category.trim()) cats.add(p.category.trim());
+    });
+    return ['All', ...Array.from(cats)];
+  }, [posts]);
+
+  // Filtered posts for index
+  const filteredPosts = useMemo(() => {
+    return posts.filter((p) => {
+      const matchesCat = selectedCategory === 'All' || p.category.toLowerCase() === selectedCategory.toLowerCase();
+      const q = searchQuery.trim().toLowerCase();
+      const matchesQuery = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [posts, selectedCategory, searchQuery]);
+
+  // Suggestions for search bar
+  const suggestions = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const q = searchQuery.trim().toLowerCase();
+    return posts.filter((p) => p.title.toLowerCase().includes(q)).slice(0, 5);
+  }, [posts, searchQuery]);
+
+  // Paginated posts
+  const totalPages = Math.ceil(filteredPosts.length / pageSize) || 1;
+  const paginatedPosts = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return filteredPosts.slice(start, start + pageSize);
+  }, [filteredPosts, currentPage, pageSize]);
+
+  // Related posts for single article view
+  const relatedPosts = useMemo(() => {
+    if (!post) return [];
+    return posts
+      .filter((p) => p.slug !== post.slug && (p.category === post.category || !post.category))
+      .slice(0, 3);
+  }, [posts, post]);
+
+  // Loading Screen (Never render "not found" or "coming soon" while loading)
+  if (loading) {
+    return (
+      <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-5xl mx-auto px-4 py-24 text-center">
+        <LoaderCircle className="w-10 h-10 animate-spin mx-auto text-[#1d9bf0] mb-4" />
+        <p className="text-sm font-bold text-[#536471] dark:text-[#8b98a5]">Loading article and latest updates...</p>
+      </section>
+    );
+  }
+
+  // Error Screen
+  if (error) {
+    return (
+      <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <p className="text-red-600 dark:text-red-400 font-bold mb-4">{error}</p>
+        <button onClick={onBack} className="text-[#1d9bf0] hover:underline font-bold text-sm">
+          {copy.back}
+        </button>
+      </section>
+    );
+  }
+
+  // Single Article View
   if (slug) {
-    return <article dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-10 text-start">
-      <button onClick={onBack} className="inline-flex items-center gap-2 text-sm font-bold text-[#536471] hover:text-[#1d9bf0]"><ArrowLeft className="w-4 h-4" /> {copy.back}</button>
-      {post ? <>
-        {post.imageUrl && <img src={post.imageUrl} alt="" className="mt-7 w-full max-h-[420px] object-cover rounded-3xl" />}
-        <h1 className="mt-7 text-3xl sm:text-5xl font-black tracking-tight">{post.title}</h1>
-        <p className="mt-3 text-sm text-[#536471] flex items-center gap-2"><Calendar className="w-4 h-4" /> {dateLabel(post.publishedAt)}</p>
-        <MarkdownContent value={post.body} dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="mt-8 text-base text-[#536471] dark:text-[#cfd9de]" />
-        
+    if (!post) {
+      return (
+        <article dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-20 text-center">
+          <div className="w-16 h-16 rounded-3xl bg-neutral-100 dark:bg-[#1e2732] flex items-center justify-center mx-auto mb-4 text-[#8b98a5]">
+            <BookOpen className="w-8 h-8" />
+          </div>
+          <h1 className="text-2xl font-black text-[#0f1419] dark:text-white mb-2">This post was not found.</h1>
+          <p className="text-sm text-[#536471] dark:text-[#8b98a5] mb-6">
+            The article you are looking for may have been moved, renamed, or is currently unavailable.
+          </p>
+          <button
+            onClick={onBack}
+            className="touch-target px-6 py-2.5 bg-[#1d9bf0] hover:bg-[#1a8cd8] text-white text-xs font-bold rounded-xl transition-all shadow-sm"
+          >
+            {copy.back}
+          </button>
+        </article>
+      );
+    }
+
+    const cta = getContextualCta(post);
+
+    return (
+      <article dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-10 text-start">
+        {/* Back Link */}
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#536471] hover:text-[#1d9bf0] transition-colors mb-6 group"
+        >
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform" />
+          <span>{copy.back}</span>
+        </button>
+
+        {/* Hero Image with high priority */}
+        {post.imageUrl && (
+          <div className="w-full max-h-[460px] overflow-hidden rounded-3xl mb-8 bg-[#f7f9f9] dark:bg-[#1e2732] shadow-sm">
+            <img
+              src={post.imageUrl}
+              alt={post.title}
+              loading="eager"
+              // @ts-ignore
+              fetchpriority="high"
+              className="w-full h-full object-cover object-center max-h-[460px]"
+            />
+          </div>
+        )}
+
+        {/* Category Pill */}
+        <div className="mb-3">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#1d9bf0]/15 text-[#1d9bf0]">
+            {post.category || 'News'}
+          </span>
+        </div>
+
+        {/* Title */}
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0f1419] dark:text-white mb-4 leading-tight">
+          {post.title}
+        </h1>
+
+        {/* Author Byline & Date */}
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#536471] dark:text-[#8b98a5] pb-6 mb-8 border-b border-[#eff3f4] dark:border-[#2f3336]">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-[#1d9bf0] text-white flex items-center justify-center font-bold text-xs">
+              <User className="w-4 h-4" />
+            </div>
+            <span className="font-bold text-[#0f1419] dark:text-white">DownMyVid Editorial Team</span>
+          </div>
+          <span>•</span>
+          <span className="flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5" />
+            <span>{dateLabel(post.publishedAt)}</span>
+          </span>
+          <span>•</span>
+          <span>{getReadingTime(post.body)}</span>
+        </div>
+
+        {/* Article Markdown Body */}
+        <MarkdownContent
+          value={post.body}
+          dir={rtl(currentLang) ? 'rtl' : 'ltr'}
+          className="text-base text-[#0f1419] dark:text-[#cfd9de] leading-relaxed space-y-6"
+        />
+
+        {/* Contextual Downloader CTA Deep-Link */}
+        <div className="my-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1d9bf0]/10 via-transparent to-[#00ba7c]/10 border-2 border-[#1d9bf0]/30 shadow-md text-left rtl:text-right">
+          <div className="flex items-center gap-2 mb-2 text-xs font-black uppercase tracking-wider text-[#1d9bf0]">
+            <Sparkles className="w-4 h-4" />
+            <span>Try Our Free Downloader</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-[#0f1419] dark:text-white mb-2">{cta.title}</h2>
+          <p className="text-xs sm:text-sm text-[#536471] dark:text-[#8b98a5] mb-6 max-w-xl">{cta.desc}</p>
+          <a
+            href={cta.url}
+            className="touch-target inline-flex items-center gap-2 px-6 py-3 bg-[#1d9bf0] hover:bg-[#1a8cd8] text-white text-sm font-bold rounded-2xl shadow-md transition-all active:scale-95"
+          >
+            <span>{cta.buttonText}</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+
+        {/* Editorial Bio Box (E-E-A-T) */}
+        <div className="my-10 p-6 rounded-3xl bg-[#f7f9f9] dark:bg-[#1e2732] border border-[#cfd9de] dark:border-[#2f3336] flex items-start gap-4 text-left rtl:text-right">
+          <div className="w-12 h-12 rounded-2xl bg-[#1d9bf0] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+            <User className="w-6 h-6" />
+          </div>
+          <div>
+            <h3 className="font-extrabold text-sm sm:text-base text-[#0f1419] dark:text-white mb-1">
+              DownMyVid Editorial Team
+            </h3>
+            <p className="text-xs text-[#536471] dark:text-[#8b98a5] leading-relaxed">
+              Written and fact-checked by DownMyVid's specialized media analysts and technical architects. We monitor social media algorithms, compression updates, audio extraction standards, and developer platforms to bring you accurate tutorials and news.
+            </p>
+          </div>
+        </div>
+
+        {/* Related Articles Module */}
+        {relatedPosts.length > 0 && (
+          <div className="my-12 pt-8 border-t border-[#cfd9de] dark:border-[#2f3336]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#0f1419] dark:text-white mb-6">
+              Related Articles
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {relatedPosts.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => onOpenPost(item.slug)}
+                  className="rounded-2xl border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] p-3 text-left rtl:text-right transition-all group shadow-xs"
+                >
+                  <div className="h-28 w-full rounded-xl overflow-hidden bg-[#f7f9f9] dark:bg-[#1e2732] mb-3">
+                    {item.imageUrl ? (
+                      <img src={item.imageUrl} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-[#1d9bf0]">
+                        <ImageIcon className="w-6 h-6" />
+                      </div>
+                    )}
+                  </div>
+                  <h3 className="text-xs font-black line-clamp-2 text-[#0f1419] dark:text-white group-hover:text-[#1d9bf0] transition-colors mb-1">
+                    {item.title}
+                  </h3>
+                  <span className="text-[10px] text-[#536471] dark:text-[#8b98a5]">{dateLabel(item.publishedAt)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Guest Comments & Discussion Section */}
         <div className="mt-12 pt-6 border-t border-[#cfd9de] dark:border-[#2f3336]">
           <BlogCommentSection postSlug={post.slug} currentLang={currentLang} />
         </div>
-      </> : <p className="mt-10 text-[#536471]">This post was not found.</p>}
-    </article>;
+      </article>
+    );
   }
 
-  return <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-6xl mx-auto px-4 py-10">
-    <div className="mx-auto mb-10 max-w-3xl text-center"><h1 className="mt-2 text-4xl sm:text-5xl font-black tracking-tight">{copy.title}</h1><p className="mt-4 text-[#536471] dark:text-[#8b98a5]">{copy.subtitle}</p></div>
-    {posts.length === 0 ? <div className="rounded-3xl border border-dashed border-[#cfd9de] p-10 text-center text-[#536471]"><ImageIcon className="w-8 h-8 mx-auto mb-3" /><p>{copy.newPosts}</p></div> : <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {posts.map(item => <button key={item.id} onClick={() => onOpenPost(item.slug)} className="flex min-h-[360px] flex-col rounded-3xl overflow-hidden border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] transition-colors text-center">
-        <div className="flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[#f7f9f9] dark:bg-[#1e2732]">
-          {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-full w-full object-cover object-center" /> : <ImageIcon className="w-10 h-10 text-[#1d9bf0]" />}
+  // Blog Index View
+  return (
+    <section dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-6xl mx-auto px-4 py-10">
+      {/* Header */}
+      <div className="mx-auto mb-8 max-w-3xl text-center">
+        <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-[#0f1419] dark:text-white">
+          {copy.title}
+        </h1>
+        <p className="mt-3 text-sm sm:text-base text-[#536471] dark:text-[#8b98a5]">{copy.subtitle}</p>
+      </div>
+
+      {/* Search Bar with Live Suggestions Dropdown */}
+      <div ref={searchContainerRef} className="relative max-w-2xl mx-auto mb-6">
+        <div className="flex items-center bg-white dark:bg-[#1e2732] border-2 border-[#cfd9de] dark:border-[#2f3336] focus-within:border-[#1d9bf0] focus-within:ring-4 focus-within:ring-[#1d9bf0]/15 rounded-2xl px-4 py-2.5 shadow-sm transition-all">
+          <Search className="w-5 h-5 text-[#8b98a5] shrink-0 mx-1" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+              setShowSuggestions(true);
+            }}
+            onFocus={() => setShowSuggestions(true)}
+            placeholder="Search articles, guides, topics (e.g. AI, TikTok, Bitcoin, GTA 6)..."
+            className="w-full bg-transparent px-3 py-1 text-sm sm:text-base text-[#0f1419] dark:text-white placeholder-[#8b98a5] focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setShowSuggestions(false);
+              }}
+              className="text-xs text-[#8b98a5] hover:text-[#0f1419] dark:hover:text-white font-bold px-2 py-1"
+            >
+              Clear
+            </button>
+          )}
         </div>
-        <div className="flex flex-1 flex-col items-center p-4 text-center">
-          <p className="text-xs text-[#536471]">{dateLabel(item.publishedAt)}</p>
-          <h2 className="mt-2 line-clamp-3 text-lg font-black">{item.title}</h2>
-          <p className="mt-2 line-clamp-3 text-sm text-[#536471] dark:text-[#8b98a5]">{item.excerpt}</p>
-          <p className="mt-auto w-full pt-4 text-right text-xs font-semibold text-[#1d9bf0]">Blog / {item.category || 'News'}</p>
+
+        {/* Live suggestions popover */}
+        {showSuggestions && suggestions.length > 0 && (
+          <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2732] border border-[#cfd9de] dark:border-[#2f3336] rounded-2xl shadow-xl z-30 overflow-hidden divide-y divide-[#eff3f4] dark:divide-[#2f3336] animate-in fade-in zoom-in-95 duration-100">
+            {suggestions.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setShowSuggestions(false);
+                  onOpenPost(item.slug);
+                }}
+                className="w-full px-4 py-3 flex items-center gap-3 text-left rtl:text-right hover:bg-[#f7f9f9] dark:hover:bg-[#253341] transition-colors"
+              >
+                <div className="w-10 h-10 rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800 shrink-0">
+                  {item.imageUrl ? (
+                    <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[#1d9bf0]">
+                      <ImageIcon className="w-4 h-4" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-bold text-[#0f1419] dark:text-white truncate">{item.title}</div>
+                  <div className="text-[10px] text-[#536471] dark:text-[#8b98a5]">{item.category} • {dateLabel(item.publishedAt)}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Category Filter Pills & Items Per Page Controls */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-5xl mx-auto mb-8">
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setCurrentPage(1);
+                }}
+                className={`touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                  isSelected
+                    ? 'bg-[#1d9bf0] text-white shadow-sm'
+                    : 'bg-white dark:bg-[#1e2732] border border-[#cfd9de] dark:border-[#2f3336] text-[#536471] dark:text-[#8b98a5] hover:text-[#0f1419] dark:hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
-      </button>)}
-    </div>}
-  </section>;
+
+        {/* Page size picker */}
+        <div className="flex items-center gap-2 text-xs text-[#536471] dark:text-[#8b98a5] shrink-0 font-medium">
+          <span>Articles per page:</span>
+          {[10, 25, 50, 100].map((sz) => (
+            <button
+              key={sz}
+              onClick={() => {
+                setPageSize(sz);
+                setCurrentPage(1);
+              }}
+              className={`px-2 py-1 rounded-lg text-xs font-bold transition-all ${
+                pageSize === sz
+                  ? 'bg-black dark:bg-white text-white dark:text-black'
+                  : 'bg-[#eff3f4] dark:bg-[#1e2732] text-[#536471] dark:text-[#8b98a5] hover:text-[#0f1419] dark:hover:text-white'
+              }`}
+            >
+              {sz}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Grid of Articles */}
+      {filteredPosts.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-[#cfd9de] dark:border-[#2f3336] p-12 text-center text-[#536471] dark:text-[#8b98a5] max-w-lg mx-auto">
+          <ImageIcon className="w-10 h-10 mx-auto mb-3 text-[#8b98a5]" />
+          <p className="font-bold text-base mb-1">No matching articles found</p>
+          <p className="text-xs">Try searching for a different keyword or select another category filter.</p>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {paginatedPosts.map((item, idx) => {
+              // Eager loading for the first 3 cards, lazy for the rest
+              const isEager = idx < 3;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => onOpenPost(item.slug)}
+                  className="flex flex-col rounded-3xl overflow-hidden border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] transition-all hover:shadow-md text-left rtl:text-right group"
+                >
+                  <div className="flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[#f7f9f9] dark:bg-[#1e2732] relative">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        loading={isEager ? 'eager' : 'lazy'}
+                        // @ts-ignore
+                        fetchpriority={isEager ? 'high' : 'auto'}
+                        className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <ImageIcon className="w-10 h-10 text-[#1d9bf0]" />
+                    )}
+                    <span className="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                      {item.category || 'News'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-4">
+                    <div className="flex items-center justify-between text-[11px] text-[#536471] dark:text-[#8b98a5] mb-2">
+                      <span>{dateLabel(item.publishedAt)}</span>
+                      <span>By DownMyVid Team</span>
+                    </div>
+
+                    <h2 className="line-clamp-2 text-base font-black text-[#0f1419] dark:text-white group-hover:text-[#1d9bf0] transition-colors mb-2">
+                      {item.title}
+                    </h2>
+
+                    <p className="line-clamp-3 text-xs text-[#536471] dark:text-[#8b98a5] mb-4">
+                      {item.excerpt}
+                    </p>
+
+                    <div className="mt-auto pt-3 border-t border-[#eff3f4] dark:border-[#2f3336] flex items-center justify-between text-xs font-bold text-[#1d9bf0]">
+                      <span>Read Full Guide</span>
+                      <ArrowLeft className="w-3.5 h-3.5 rotate-180 rtl:rotate-0 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="mt-12 flex items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="touch-target p-2 rounded-xl border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#1e2732] disabled:opacity-40 text-[#0f1419] dark:text-white hover:bg-neutral-50 dark:hover:bg-[#253341] transition-all"
+                aria-label="Previous Page"
+              >
+                <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
+              </button>
+
+              <div className="flex items-center gap-1.5 text-xs font-bold">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+                      currentPage === page
+                        ? 'bg-[#1d9bf0] text-white shadow-sm'
+                        : 'bg-white dark:bg-[#1e2732] border border-[#cfd9de] dark:border-[#2f3336] text-[#0f1419] dark:text-white hover:bg-neutral-100 dark:hover:bg-[#253341]'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="touch-target p-2 rounded-xl border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#1e2732] disabled:opacity-40 text-[#0f1419] dark:text-white hover:bg-neutral-50 dark:hover:bg-[#253341] transition-all"
+                aria-label="Next Page"
+              >
+                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
 };

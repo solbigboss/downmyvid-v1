@@ -26,7 +26,9 @@ function requireAdmin() {
 
 function dateString(value: unknown): string {
   if (typeof value === 'string') return value;
-  if (value && typeof value === 'object' && 'toDate' in value && typeof value.toDate === 'function') return value.toDate().toISOString();
+  if (value && typeof value === 'object' && 'toDate' in value && typeof (value as any).toDate === 'function') {
+    return (value as any).toDate().toISOString();
+  }
   return '';
 }
 
@@ -47,16 +49,51 @@ function toPost(id: string, data: Record<string, unknown>): BlogPost {
 }
 
 export async function listPublishedPosts(): Promise<BlogPost[]> {
-  const snapshot = await getDocs(query(postsCollection, where('published', '==', true)));
-  return snapshot.docs
-    .map(post => toPost(post.id, post.data()))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  try {
+    const snapshot = await getDocs(query(postsCollection, where('published', '==', true)));
+    if (!snapshot.empty) {
+      return snapshot.docs
+        .map(post => toPost(post.id, post.data()))
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    }
+  } catch (err) {
+    console.warn('Firestore fetch failed, checking static fallback...', err);
+  }
+
+  try {
+    const res = await fetch('/data/blog-posts.json');
+    if (res.ok) {
+      const data: BlogPost[] = await res.json();
+      return data.filter(p => p.published).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    }
+  } catch (err) {
+    console.warn('Static blog posts fallback failed', err);
+  }
+  return [];
 }
 
 export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
-  const snapshot = await getDocs(query(postsCollection, where('published', '==', true)));
-  const post = snapshot.docs.find(item => item.data().slug === slug);
-  return post ? toPost(post.id, post.data()) : null;
+  try {
+    const snapshot = await getDocs(query(postsCollection, where('published', '==', true)));
+    const found = snapshot.docs.find(item => item.data().slug === slug);
+    if (found) {
+      return toPost(found.id, found.data());
+    }
+  } catch (err) {
+    console.warn('Firestore getPublishedPost failed, checking static fallback...', err);
+  }
+
+  try {
+    const res = await fetch('/data/blog-posts.json');
+    if (res.ok) {
+      const data: BlogPost[] = await res.json();
+      const found = data.find(p => p.slug === slug);
+      if (found) return found;
+    }
+  } catch (err) {
+    console.warn('Static getPublishedPost fallback failed', err);
+  }
+  return null;
 }
 
 export async function listAdminPosts(): Promise<BlogPost[]> {
@@ -68,47 +105,63 @@ export async function listAdminPosts(): Promise<BlogPost[]> {
 export async function savePost(input: Omit<BlogPost, 'id' | 'authorEmail' | 'publishedAt' | 'updatedAt'> & { id?: string }): Promise<void> {
   const user = requireAdmin();
   const slug = input.slug.trim().toLowerCase();
-  const title = input.title.trim();
-  const excerpt = input.excerpt.trim();
-  const body = input.body.trim();
-  const imageUrl = input.imageUrl.trim();
-  const category = input.category.trim().slice(0, 40) || 'News';
-  if (!slug || !title || !excerpt || !body) throw new Error('Title, slug, excerpt, and article text are required.');
-  const duplicateCheck = await getDocs(query(postsCollection, where('slug', '==', slug)));
-  if (duplicateCheck.docs.some(snapshot => snapshot.id !== input.id)) throw new Error('That URL slug is already in use. Choose another slug.');
+  const existing = await getDocs(postsCollection);
+  const duplicate = existing.docs.find(item => item.data().slug === slug && item.id !== input.id);
+  if (duplicate) {
+    throw new Error('That URL slug is already taken. Please choose another.');
+  }
 
-  const now = new Date().toISOString();
+  const payload = {
+    slug,
+    title: input.title.trim(),
+    excerpt: input.excerpt.trim(),
+    body: input.body.trim(),
+    imageUrl: input.imageUrl.trim(),
+    category: input.category.trim() || 'News',
+    published: input.published,
+    authorEmail: user.email || BLOG_ADMIN_EMAIL,
+    updatedAt: serverTimestamp(),
+  };
+
   if (input.id) {
-    const postRef = doc(db, 'blogPosts', input.id);
-    const previous = await getDoc(postRef);
-    if (!previous.exists()) throw new Error('This post no longer exists. Refresh the page and try again.');
-    const previousData = previous.data();
-    const wasPublished = previousData.published === true;
-    const publishedAt = input.published ? (wasPublished ? dateString(previousData.publishedAt) || now : now) : '';
-    await updateDoc(postRef, { slug, title, excerpt, body, imageUrl, category, published: input.published, authorEmail: user.email, publishedAt, updatedAt: serverTimestamp() });
-  } else {
-    await addDoc(postsCollection, { slug, title, excerpt, body, imageUrl, category, published: input.published, authorEmail: user.email, publishedAt: input.published ? now : '', createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    const refDoc = doc(db, 'blogPosts', input.id);
+    const prev = await getDoc(refDoc);
+    const prevData = prev.data();
+    await updateDoc(refDoc, {
+      ...payload,
+      publishedAt: prevData?.publishedAt || (input.published ? serverTimestamp() : null),
+    });
+    return;
   }
+
+  await addDoc(postsCollection, {
+    ...payload,
+    publishedAt: input.published ? serverTimestamp() : null,
+  });
 }
 
-export async function removePost(post: BlogPost): Promise<void> {
+export async function deletePost(id: string): Promise<void> {
   requireAdmin();
-  await deleteDoc(doc(db, 'blogPosts', post.id));
-  if (post.imageUrl.includes('/blog-images%2F')) {
-    try {
-      const decodedPath = decodeURIComponent(new URL(post.imageUrl).pathname.split('/o/')[1] || '');
-      if (decodedPath.startsWith('blog-images/')) await deleteObject(ref(storage, decodedPath));
-    } catch { /* Post deletion should not be blocked by an already-missing image. */ }
-  }
+  await deleteDoc(doc(db, 'blogPosts', id));
 }
+
+export const removePost = deletePost;
 
 export async function uploadBlogImage(file: File): Promise<string> {
-  const user = requireAdmin();
-  if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
-  if (file.size > 8 * 1024 * 1024) throw new Error('Images must be 8 MB or smaller.');
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-').slice(-100) || 'image';
-  const imageRef = ref(storage, `blog-images/${user.uid}/${Date.now()}-${safeName}`);
-  await uploadBytes(imageRef, file, { contentType: file.type });
-  return getDownloadURL(imageRef);
+  requireAdmin();
+  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+  const path = `blog-images/${Date.now()}-${safeName}`;
+  const fileRef = ref(storage, path);
+  await uploadBytes(fileRef, file);
+  return getDownloadURL(fileRef);
 }
 
+export async function deleteBlogImageByUrl(url: string): Promise<void> {
+  requireAdmin();
+  try {
+    const fileRef = ref(storage, url);
+    await deleteObject(fileRef);
+  } catch (err) {
+    console.warn('Image deletion skipped:', err);
+  }
+}
