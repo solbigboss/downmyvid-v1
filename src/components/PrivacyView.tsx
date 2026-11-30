@@ -199,8 +199,8 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({ currentLang, onBackToH
             <p className="font-semibold text-[#0f1419] dark:text-white">DownMyVid Privacy Team</p>
             <p className="mt-1">
               Email:{' '}
-              <a href="mailto:journeysailblog@gmail.com" className="text-[#1d9bf0] hover:underline font-bold">
-                journeysailblog@gmail.com
+              <a href="mailto:privacy@downmyvid.com" className="text-[#1d9bf0] hover:underline font-bold">
+                privacy@downmyvid.com
               </a>
             </p>
             <p className="mt-1 text-[#536471] dark:text-[#8b98a5]">Website: https://downmyvid.com</p>

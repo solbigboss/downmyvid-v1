@@ -25,7 +25,14 @@ export const RecentDownloads: React.FC<RecentDownloadsProps> = ({
           <Bookmark className="w-7 h-7" />
         </div>
         <h3 className="text-lg font-bold text-[#0f1419] dark:text-white mb-2">{t.historyTitle}</h3>
-        <p className="text-sm text-[#536471] dark:text-[#8b98a5] max-w-md mx-auto">{t.historyEmpty}</p>
+        <p className="text-sm text-[#536471] dark:text-[#8b98a5] max-w-md mx-auto mb-6">{t.historyEmpty}</p>
+        <button
+          type="button"
+          onClick={() => onSelectUrl('')}
+          className="touch-target px-6 py-2.5 bg-[#0f1419] dark:bg-[#1d9bf0] hover:bg-[#272c30] dark:hover:bg-[#1a8cd8] text-white text-xs font-bold rounded-xl transition-all shadow-sm"
+        >
+          {currentLang === 'ar' ? 'الذهاب إلى المحمل' : 'Go to Downloader'}
+        </button>
       </div>
     );
   }

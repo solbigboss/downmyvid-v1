@@ -275,18 +275,25 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
             </nav>
           </div>
 
-          {/* Section 3: Language Selector */}
-              {/* YouTube */}
+          {/* Section 3: Platform Tools Grid */}
+          <div>
+            <div className="text-[11px] font-bold text-[#536471] dark:text-[#8b98a5] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <Film className="w-3.5 h-3.5 text-[#1d9bf0]" />
+              <span>{currentLang === 'ar' ? 'منصات التحميل' : 'Downloader Tools'}</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              {/* X */}
               <button
-                onClick={() => handleSelectTab('youtube')}
+                onClick={() => handleSelectTab('x')}
                 className={`p-2.5 rounded-xl border flex items-center gap-2 font-bold transition-all ${
-                  activeTab === 'youtube'
-                    ? 'border-[#FF0000] bg-[#FF0000]/10 text-[#FF0000]'
-                    : 'border-[#cfd9de]/60 dark:border-[#2f3336] bg-[#f7f9f9] dark:bg-[#1e2732] text-[#0f1419] dark:text-[#cfd9de] hover:border-[#FF0000]'
+                  activeTab === 'x'
+                    ? 'border-black dark:border-white bg-black/10 dark:bg-white/10 text-black dark:text-white'
+                    : 'border-[#cfd9de]/60 dark:border-[#2f3336] bg-[#f7f9f9] dark:bg-[#1e2732] text-[#0f1419] dark:text-[#cfd9de] hover:border-black'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF0000] shrink-0" />
-                <span>YouTube</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white shrink-0" />
+                <span>X / Twitter</span>
               </button>
 
               {/* TikTok */}
@@ -300,6 +307,19 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-[#00F2FE] shrink-0" />
                 <span>TikTok</span>
+              </button>
+
+              {/* YouTube */}
+              <button
+                onClick={() => handleSelectTab('youtube')}
+                className={`p-2.5 rounded-xl border flex items-center gap-2 font-bold transition-all ${
+                  activeTab === 'youtube'
+                    ? 'border-[#FF0000] bg-[#FF0000]/10 text-[#FF0000]'
+                    : 'border-[#cfd9de]/60 dark:border-[#2f3336] bg-[#f7f9f9] dark:bg-[#1e2732] text-[#0f1419] dark:text-[#cfd9de] hover:border-[#FF0000]'
+                }`}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF0000] shrink-0" />
+                <span>YouTube</span>
               </button>
 
               {/* Instagram */}
@@ -340,6 +360,8 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
                 <span className="w-2.5 h-2.5 rounded-full bg-[#A855F7] shrink-0" />
                 <span>Threads</span>
               </button>
+            </div>
+          </div>
           {/* Section 4: Language Selector as Clean Rows (على شكل أسطر) */}
           <div>
             <div className="text-[11px] font-bold text-[#536471] dark:text-[#8b98a5] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">

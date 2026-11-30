@@ -113,8 +113,8 @@ export const TermsView: React.FC<TermsViewProps> = ({ currentLang, onBackToHome 
           </p>
           <div className="flex items-center gap-3 bg-[#e8f5fe] dark:bg-[#1d9bf0]/10 border border-[#1d9bf0]/30 rounded-2xl p-4 text-[#0f1419] dark:text-white font-medium">
             <Mail className="w-5 h-5 text-[#1d9bf0]" />
-            <a href="mailto:journeysailblog@gmail.com" className="text-[#1d9bf0] hover:underline font-bold">
-              journeysailblog@gmail.com
+            <a href="mailto:privacy@downmyvid.com" className="text-[#1d9bf0] hover:underline font-bold">
+              privacy@downmyvid.com
             </a>
           </div>
           <p className="text-xs text-[#536471] dark:text-[#8b98a5]">
@@ -206,8 +206,8 @@ export const TermsView: React.FC<TermsViewProps> = ({ currentLang, onBackToHome 
             <p className="font-semibold text-[#0f1419] dark:text-white">DownMyVid Legal & Inquiries</p>
             <p className="mt-1">
               Email:{' '}
-              <a href="mailto:journeysailblog@gmail.com" className="text-[#1d9bf0] hover:underline font-bold">
-                journeysailblog@gmail.com
+              <a href="mailto:privacy@downmyvid.com" className="text-[#1d9bf0] hover:underline font-bold">
+                privacy@downmyvid.com
               </a>
             </p>
             <p className="mt-1 text-[#536471] dark:text-[#8b98a5]">Website: https://downmyvid.com</p>
