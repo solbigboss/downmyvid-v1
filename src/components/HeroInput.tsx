@@ -24,7 +24,7 @@ interface HeroInputProps {
   isLoading: boolean;
   extractError?: string | null;
   onClearError?: () => void;
-  onPlatformDetected?: (platform: 'tiktok' | 'instagram' | 'facebook' | 'threads' | 'youtube', url: string) => void;
+  onPlatformDetected?: (platform: 'x' | 'tiktok' | 'instagram' | 'facebook' | 'threads' | 'youtube', url: string) => void;
 }
 
 export const HeroInput: React.FC<HeroInputProps> = ({

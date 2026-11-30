@@ -9,21 +9,48 @@ import {
   ShieldCheck,
   CheckCircle2,
   Share2,
+  HelpCircle,
+  ChevronDown,
+  Layers,
+  Smartphone,
 } from 'lucide-react';
 import { Language, TweetMediaData, MediaFormat } from '../types';
 import { translations } from '../data/translations';
-import { PLATFORMS_CONFIG } from '../data/platforms';
+import { PLATFORMS_CONFIG, PlatformSlug } from '../data/platforms';
 import { MediaResultCard } from './MediaResultCard';
 import { extractMedia, normalizeUrlInput } from '../services/mediaExtractor';
 
 interface PlatformDownloaderViewProps {
-  platformSlug: 'instagram' | 'tiktok' | 'facebook' | 'threads' | 'youtube';
+  platformSlug: PlatformSlug;
   currentLang: Language;
   onOpenQr: (url: string, title: string) => void;
   onSaveDownload: (media: TweetMediaData, format: MediaFormat) => void;
-  onSelectPlatform: (slug: 'instagram' | 'tiktok' | 'facebook' | 'threads' | 'youtube' | 'home') => void;
+  onSelectPlatform: (slug: PlatformSlug | 'home') => void;
   initialRoute?: { url: string; nonce: number } | null;
 }
+
+const BACK_LABELS: Record<Language, string> = {
+  en: 'Back to DownMyVid Main',
+  fr: 'Retour à l\'accueil DownMyVid',
+  es: 'Volver al inicio de DownMyVid',
+  ar: 'العودة إلى DownMyVid الرئيسي',
+};
+
+const SAMPLE_PROMPT_LABELS: Record<Language, string> = {
+  en: 'Try instant sample link:',
+  fr: 'Essayer un lien d\'exemple en 1 clic :',
+  es: 'Probar enlace de ejemplo:',
+  ar: 'جرّب رابط نموذج بنقرة واحدة:',
+};
+
+const OTHER_PLATFORMS_LABELS: Record<Language, string> = {
+  en: 'Explore Other Downloader Tools:',
+  fr: 'Explorer les autres outils de téléchargement :',
+  es: 'Explorar otras herramientas de descarga:',
+  ar: 'منصات التحميل الأخرى المتاحة:',
+};
+
+const ALL_PLATFORMS: PlatformSlug[] = ['x', 'tiktok', 'instagram', 'facebook', 'youtube', 'threads'];
 
 export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
   platformSlug,
@@ -33,7 +60,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
   onSelectPlatform,
   initialRoute,
 }) => {
-  const config = PLATFORMS_CONFIG[platformSlug];
+  const config = PLATFORMS_CONFIG[platformSlug] || PLATFORMS_CONFIG.x;
   const t = translations[currentLang];
 
   const [url, setUrl] = useState(initialRoute?.url || '');
@@ -41,6 +68,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
   const [pasteSuccess, setPasteSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [analyzedMedia, setAnalyzedMedia] = useState<TweetMediaData | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const requestCounterRef = useRef(0);
@@ -97,12 +125,12 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
     [cancelInFlight, config.name, currentLang, platformSlug]
   );
 
-  // Reset state immediately when switching platforms; trigger extraction only if initialRoute has a URL
   useEffect(() => {
     cancelInFlight();
     setAnalyzedMedia(null);
     setErrorNotice(null);
     setIsLoading(false);
+    setOpenFaqIndex(0);
 
     if (initialRoute && initialRoute.url.trim()) {
       const clean = initialRoute.url.trim();
@@ -146,9 +174,14 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
     executeAnalyze(config.sampleUrl);
   };
 
-  // Render Platform specific icon
   const renderPlatformIcon = () => {
     switch (platformSlug) {
+      case 'x':
+        return (
+          <div className="w-12 h-12 rounded-2xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-black text-2xl shadow-md">
+            𝕏
+          </div>
+        );
       case 'facebook':
         return (
           <div className="w-12 h-12 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center font-extrabold text-2xl shadow-md">
@@ -201,7 +234,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
             className="touch-target px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1e2732] border border-[#cfd9de] dark:border-[#2f3336] text-[#536471] dark:text-[#8b98a5] hover:text-[#0f1419] dark:hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
           >
             <ArrowRight className="w-3.5 h-3.5 rotate-180 rtl:rotate-0" />
-            <span>{currentLang === 'ar' ? 'العودة إلى Downmyvid الرئيسي' : 'Back to Downmyvid Main'}</span>
+            <span>{BACK_LABELS[currentLang]}</span>
           </button>
         </div>
 
@@ -275,7 +308,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className={`touch-target min-h-[48px] ${config.themeClass.buttonBg} text-white font-bold px-6 py-3 rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base transition-all shadow-sm shrink-0 active:scale-95 disabled:opacity-70`}
+              className={`touch-target min-h-[48px] ${config.themeClass.buttonBg} ${config.themeClass.buttonText || 'text-white'} font-bold px-6 py-3 rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base transition-all shadow-sm shrink-0 active:scale-95 disabled:opacity-70`}
             >
               {isLoading ? (
                 <>
@@ -284,7 +317,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
                 </>
               ) : (
                 <>
-                  <Download className="w-4 h-4 text-white" />
+                  <Download className="w-4 h-4" />
                   <span>{t.downloadBtn}</span>
                 </>
               )}
@@ -301,7 +334,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
 
         {/* 1-Click Sample Test */}
         <div className="flex items-center justify-center gap-2 text-xs text-[#536471] dark:text-[#8b98a5] mb-8">
-          <span>{currentLang === 'ar' ? 'جرّب رابط نموذج بنقرة واحدة:' : 'Try instant sample link:'}</span>
+          <span>{SAMPLE_PROMPT_LABELS[currentLang]}</span>
           <button
             type="button"
             onClick={handleSampleClick}
@@ -339,51 +372,106 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
         )}
       </div>
 
-      {/* How to use for this specific platform */}
-      <section className="max-w-4xl mx-auto px-4 my-12">
+      {/* 1. Platform-Specific 3-Step Guidance */}
+      <section className="max-w-4xl mx-auto px-4 my-10">
         <div className="bg-white dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] rounded-3xl p-6 sm:p-8 shadow-xs">
-          <h3 className="text-lg sm:text-xl font-black text-[#0f1419] dark:text-white mb-4 flex items-center gap-2">
-            <Share2 className="w-5 h-5 text-[#1877F2]" style={{ color: config.primaryColor }} />
-            <span>
-              {currentLang === 'ar'
-                ? `كيفية استخدام محمل فيديوهات ${config.name}؟`
-                : `How to download videos from ${config.name}?`}
-            </span>
-          </h3>
+          <h2 className="text-lg sm:text-2xl font-black text-[#0f1419] dark:text-white mb-6 flex items-center gap-2.5">
+            <Share2 className="w-6 h-6" style={{ color: config.primaryColor }} />
+            <span>{config.stepGuidanceTitle[currentLang]}</span>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-[#536471] dark:text-[#8b98a5]">
-            <div className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336]">
-              <span className="font-bold text-[#0f1419] dark:text-white block text-sm mb-1">
-                1. {currentLang === 'ar' ? 'نسخ الرابط' : 'Copy Link'}
-              </span>
-              <p>
-                {currentLang === 'ar'
-                  ? `افتح تطبيق ${config.name} واضغط على زر المشاركة أسفل المقطع واختر "نسخ الرابط".`
-                  : `Open the ${config.name} app, find the video or clip, tap "Share" and click "Copy Link".`}
-              </p>
-            </div>
+            {config.stepGuidance[currentLang].map((step, idx) => (
+              <div key={idx} className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336] text-left rtl:text-right">
+                <span className="font-bold text-[#0f1419] dark:text-white block text-sm mb-1">
+                  {idx + 1}. {step.title}
+                </span>
+                <p className="leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336]">
-              <span className="font-bold text-[#0f1419] dark:text-white block text-sm mb-1">
-                2. {currentLang === 'ar' ? 'اللصق في الأداة' : 'Paste & Fetch'}
-              </span>
-              <p>
-                {currentLang === 'ar'
-                  ? 'الصق الرابط في الحقل أعلاه واضغط على زر التحميل للحصول على الروابط المباشرة.'
-                  : 'Paste the link in the input box above and tap Download to analyze media stream.'}
-              </p>
-            </div>
+      {/* 2. Supported Media Formats & Types */}
+      <section className="max-w-4xl mx-auto px-4 my-10">
+        <div className="bg-white dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] rounded-3xl p-6 sm:p-8 shadow-xs">
+          <h2 className="text-lg sm:text-2xl font-black text-[#0f1419] dark:text-white mb-6 flex items-center gap-2.5">
+            <Layers className="w-6 h-6 text-[#1d9bf0]" />
+            <span>{config.supportedMediaTitle[currentLang]}</span>
+          </h2>
 
-            <div className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336]">
-              <span className="font-bold text-[#0f1419] dark:text-white block text-sm mb-1">
-                3. {currentLang === 'ar' ? 'الحفظ بالجودة المفضلة' : 'Save HD Media'}
-              </span>
-              <p>
-                {currentLang === 'ar'
-                  ? 'اختر جودة Full HD 1080p أو MP3 وسيتم تحميل الملف مباشرة إلى جهازك.'
-                  : 'Choose Full HD 1080p or Audio MP3 to instantly download the file to your device.'}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#536471] dark:text-[#8b98a5]">
+            {config.supportedMedia[currentLang].map((item, idx) => (
+              <div key={idx} className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336] text-left rtl:text-right">
+                <h3 className="font-bold text-[#0f1419] dark:text-white text-sm mb-1.5 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#00ba7c] shrink-0" />
+                  <span>{item.title}</span>
+                </h3>
+                <p className="leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Device Saving Instructions (iOS Safari vs Android vs Desktop) */}
+      <section className="max-w-4xl mx-auto px-4 my-10">
+        <div className="bg-white dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] rounded-3xl p-6 sm:p-8 shadow-xs">
+          <h2 className="text-lg sm:text-2xl font-black text-[#0f1419] dark:text-white mb-6 flex items-center gap-2.5">
+            <Smartphone className="w-6 h-6 text-[#7856ff]" />
+            <span>{config.deviceSavingTitle[currentLang]}</span>
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-[#536471] dark:text-[#8b98a5]">
+            {config.deviceSaving[currentLang].map((device, idx) => (
+              <div key={idx} className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336] text-left rtl:text-right">
+                <h3 className="font-bold text-[#0f1419] dark:text-white text-sm mb-1.5">
+                  {device.title}
+                </h3>
+                <p className="leading-relaxed">{device.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Unique Platform FAQs */}
+      <section className="max-w-4xl mx-auto px-4 my-10">
+        <div className="bg-white dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] rounded-3xl p-6 sm:p-8 shadow-xs">
+          <h2 className="text-lg sm:text-2xl font-black text-[#0f1419] dark:text-white mb-6 flex items-center gap-2.5">
+            <HelpCircle className="w-6 h-6 text-[#f59e0b]" />
+            <span>{config.faqsTitle[currentLang]}</span>
+          </h2>
+
+          <div className="space-y-3">
+            {config.faqs.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-[#cfd9de] dark:border-[#2f3336] overflow-hidden transition-all text-left rtl:text-right"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-4 bg-white dark:bg-[#1e2732] hover:bg-neutral-50 dark:hover:bg-[#253341] flex items-center justify-between gap-4 text-left rtl:text-right font-bold text-sm sm:text-base text-[#0f1419] dark:text-white"
+                  >
+                    <span>{faq.question[currentLang]}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#536471] dark:text-[#8b98a5] shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="p-4 bg-[#f7f9f9] dark:bg-[#15202b] border-t border-[#cfd9de] dark:border-[#2f3336] text-xs sm:text-sm text-[#536471] dark:text-[#8b98a5] leading-relaxed">
+                      {faq.answer[currentLang]}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -393,11 +481,11 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
         <div className="bg-[#f7f9f9] dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs font-bold text-[#0f1419] dark:text-white">
             <ShieldCheck className="w-4 h-4 text-[#00ba7c]" />
-            <span>{currentLang === 'ar' ? 'منصات التحميل الأخرى المتاحة:' : 'Explore Other Downloader Tools:'}</span>
+            <span>{OTHER_PLATFORMS_LABELS[currentLang]}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(['youtube', 'instagram', 'tiktok', 'facebook', 'threads'] as const).map((slug) => {
+            {ALL_PLATFORMS.map((slug) => {
               const p = PLATFORMS_CONFIG[slug];
               const isCurrent = slug === platformSlug;
               return (

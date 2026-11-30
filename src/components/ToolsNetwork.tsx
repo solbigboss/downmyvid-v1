@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowRight, Radio, Tv, Music, Film, Droplets, Smartphone, Youtube } from 'lucide-react';
+import { ArrowRight, Film, Tv, Youtube, Smartphone } from 'lucide-react';
 import { Language, ActiveTab } from '../types';
-import { translations } from '../data/translations';
 
 interface ToolsNetworkProps {
   currentLang: Language;
@@ -9,57 +8,48 @@ interface ToolsNetworkProps {
 }
 
 export const ToolsNetwork: React.FC<ToolsNetworkProps> = ({ currentLang, onSelectTool }) => {
-  const t = translations[currentLang];
-
   const tools = [
     {
+      title: 'X (Twitter) Downloader',
+      desc: currentLang === 'ar' ? 'فيديوهات ومتحركات X بجودة HD MP4' : 'Original HD MP4, Looping GIFs & voice clips',
+      icon: () => <span className="font-black text-lg">𝕏</span>,
+      tab: 'x' as ActiveTab,
+      color: 'text-black dark:text-white',
+    },
+    {
+      title: 'TikTok Video Downloader',
+      desc: currentLang === 'ar' ? 'تنزيل بدون علامة مائية بصيغة HD MP4 و MP3' : 'Watermark-free HD MP4 and sound extractor',
+      icon: Tv,
+      tab: 'tiktok' as ActiveTab,
+      color: 'text-[#00F2FE]',
+    },
+    {
       title: 'YouTube Downloader',
-      desc: '1080p Full HD Videos, Shorts & 320kbps MP3',
+      desc: currentLang === 'ar' ? 'فيديوهات وشورتس بدقة 1080p وصوت عالي الجودة' : '1080p Full HD Videos, Shorts & MP3 audio',
       icon: Youtube,
       tab: 'youtube' as ActiveTab,
       color: 'text-[#FF0000]',
     },
     {
       title: 'Instagram Downloader',
-      desc: 'Reels, Stories, and Video Carousels in HD',
+      desc: currentLang === 'ar' ? 'ريلز وستوريات وبوستات بجودة عالية' : 'Reels, Stories, and Video Carousels in HD',
       icon: Film,
       tab: 'instagram' as ActiveTab,
       color: 'text-[#E1306C]',
     },
     {
-      title: 'TikTok Video Downloader',
-      desc: 'Watermark-free HD MP4 and sound extractor',
-      icon: Tv,
-      tab: 'tiktok' as ActiveTab,
-      color: 'text-[#00F2FE]',
-    },
-    {
       title: 'Facebook Downloader',
-      desc: 'Watch videos and Reels in 1080p Full HD',
+      desc: currentLang === 'ar' ? 'مقاطع وريلز فيسبوك بدقة 1080p' : 'Watch videos and Reels in 1080p Full HD',
       icon: Film,
       tab: 'facebook' as ActiveTab,
       color: 'text-[#1877F2]',
     },
     {
       title: 'Threads Downloader',
-      desc: 'Clean MP4 videos & media from Threads posts',
+      desc: currentLang === 'ar' ? 'فيديوهات وتسجيلات ثريدز الأصلية' : 'Clean MP4 videos & media from Threads posts',
       icon: Smartphone,
       tab: 'threads' as ActiveTab,
       color: 'text-[#A855F7]',
-    },
-    {
-      title: 'Twitter to MP3 (320kbps)',
-      desc: 'Lossless stereo music & speech extractor',
-      icon: Music,
-      tab: 'mp3' as ActiveTab,
-      color: 'text-[#ffad1f]',
-    },
-    {
-      title: 'Twitter Spaces Audio Grabber',
-      desc: 'Full podcast broadcasts & conversations',
-      icon: Radio,
-      tab: 'mp3' as ActiveTab,
-      color: 'text-[#00ba7c]',
     },
   ];
 
@@ -72,8 +62,8 @@ export const ToolsNetwork: React.FC<ToolsNetworkProps> = ({ currentLang, onSelec
           </h2>
           <p className="text-sm text-[#536471] dark:text-[#8b98a5]">
             {currentLang === 'ar'
-              ? 'اختر الأداة المناسبة حسب نوع المحتوى الذي ترغب بتنزيله من إكس'
-              : 'Choose the dedicated extraction pipeline tailored to your preferred media format'}
+              ? 'اختر الأداة المخصصة لمنصتك المفضلة لتحميل الفيديوهات بأعلى جودة'
+              : 'Choose the dedicated extraction pipeline tailored to your preferred social media platform'}
           </p>
         </div>
 
@@ -88,19 +78,23 @@ export const ToolsNetwork: React.FC<ToolsNetworkProps> = ({ currentLang, onSelec
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#15202b] border border-[#eff3f4] dark:border-[#2f3336] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                    <Icon className={`w-5 h-5 ${tool.color}`} />
+                    {typeof Icon === 'function' && !(Icon.prototype && Icon.prototype.isReactComponent) ? (
+                      <Icon />
+                    ) : (
+                      <Icon className={`w-5 h-5 ${tool.color}`} />
+                    )}
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-[#0f1419] dark:text-white group-hover:text-[#1d9bf0] transition-colors">
+                    <h3 className="font-extrabold text-sm text-[#0f1419] dark:text-white group-hover:text-[#1d9bf0] transition-colors">
                       {tool.title}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#536471] dark:text-[#8b98a5] mt-0.5">
                       {tool.desc}
                     </p>
                   </div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-[#8b98a5] group-hover:text-[#1d9bf0] group-hover:translate-x-0.5 rtl:rotate-180 transition-all shrink-0 ml-2 rtl:mr-2 rtl:ml-0" />
+                <ArrowRight className="w-4 h-4 text-[#8b98a5] group-hover:text-[#1d9bf0] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180 transition-all shrink-0" />
               </button>
             );
           })}
