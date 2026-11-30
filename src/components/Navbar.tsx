@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 activeTab === 'blog' ? 'text-[#1d9bf0] dark:text-[#1d9bf0] border-b-2 border-[#1d9bf0]' : ''
               }`}
             >
-              Blog
+              {t.navBlog}
             </a>
             {/* Saved: interactive utility button with count */}
             <button

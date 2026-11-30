@@ -28,10 +28,11 @@ const SITE = 'https://downmyvid.com';
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: null }, // newest article
   { path: '/x-video-downloader', lastmod: '2026-11-18', changefreq: 'monthly', priority: '0.9' },
+  { path: '/tiktok-video-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
+  { path: '/youtube-video-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
   { path: '/instagram-video-downloader', lastmod: '2026-11-18', changefreq: 'monthly', priority: '0.9' },
   { path: '/facebook-video-downloader', lastmod: '2026-11-18', changefreq: 'monthly', priority: '0.9' },
-  { path: '/tiktok-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
-  { path: '/threads-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
+  { path: '/threads-video-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
   { path: '/guides', lastmod: '2026-11-18', changefreq: 'monthly', priority: '0.7' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: null }, // newest article
   { path: '/terms', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.5' },
@@ -77,6 +78,7 @@ async function fetchPublishedPosts(config) {
     if (!doc || !doc.fields) continue;
     const slug = doc.fields.slug?.stringValue ?? '';
     if (!SLUG_RE.test(slug)) continue;
+    if (slug === 'tiktok-likeness-detection-ai-clones-flagged') continue;
     const publishedAt = doc.fields.publishedAt?.stringValue ?? doc.fields.publishedAt?.timestampValue ?? doc.updateTime ?? '';
     if (typeof publishedAt !== 'string' || publishedAt.length < 10) continue;
     posts.push({ slug, publishedAt, lastmod: publishedAt.slice(0, 10) });

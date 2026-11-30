@@ -54,6 +54,7 @@ export async function listPublishedPosts(): Promise<BlogPost[]> {
     if (!snapshot.empty) {
       return snapshot.docs
         .map(post => toPost(post.id, post.data()))
+        .filter(p => p.slug !== 'tiktok-likeness-detection-ai-clones-flagged')
         .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     }
   } catch (err) {
@@ -64,7 +65,9 @@ export async function listPublishedPosts(): Promise<BlogPost[]> {
     const res = await fetch('/data/blog-posts.json');
     if (res.ok) {
       const data: BlogPost[] = await res.json();
-      return data.filter(p => p.published).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+      return data
+        .filter(p => p.published && p.slug !== 'tiktok-likeness-detection-ai-clones-flagged')
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     }
   } catch (err) {
     console.warn('Static blog posts fallback failed', err);
@@ -73,6 +76,7 @@ export async function listPublishedPosts(): Promise<BlogPost[]> {
 }
 
 export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
+  if (slug === 'tiktok-likeness-detection-ai-clones-flagged') return null;
   try {
     const snapshot = await getDocs(query(postsCollection, where('published', '==', true)));
     const found = snapshot.docs.find(item => item.data().slug === slug);
@@ -140,8 +144,9 @@ export async function savePost(input: Omit<BlogPost, 'id' | 'authorEmail' | 'pub
   });
 }
 
-export async function deletePost(id: string): Promise<void> {
+export async function deletePost(idOrPost: string | { id: string }): Promise<void> {
   requireAdmin();
+  const id = typeof idOrPost === 'string' ? idOrPost : idOrPost.id;
   await deleteDoc(doc(db, 'blogPosts', id));
 }
 

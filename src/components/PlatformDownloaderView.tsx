@@ -384,7 +384,7 @@ export const PlatformDownloaderView: React.FC<PlatformDownloaderViewProps> = ({
             {config.stepGuidance[currentLang].map((step, idx) => (
               <div key={idx} className="p-4 bg-[#f7f9f9] dark:bg-[#1e2732] rounded-2xl border border-[#eff3f4] dark:border-[#2f3336] text-left rtl:text-right">
                 <span className="font-bold text-[#0f1419] dark:text-white block text-sm mb-1">
-                  {idx + 1}. {step.title}
+                  {idx + 1}. {step.title.replace(/^\d+\.\s*/, '')}
                 </span>
                 <p className="leading-relaxed">{step.desc}</p>
               </div>

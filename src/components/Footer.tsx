@@ -33,6 +33,7 @@ export const Footer: React.FC<FooterProps> = ({
     onSelectTab(tab);
     const targetUrl = getLocalizedPath(tab, currentLang);
     window.history.pushState(null, '', targetUrl);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleLangClick = (e: React.MouseEvent, code: Language) => {

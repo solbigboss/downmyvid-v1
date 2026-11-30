@@ -45,6 +45,27 @@ function getReadingTime(text: string): string {
 function getContextualCta(post: BlogPost): { title: string; desc: string; buttonText: string; url: string } {
   const content = `${post.slug} ${post.title} ${post.category}`.toLowerCase();
 
+  // 1. Check Facebook first (handles Facebook Reels so they don't get misrouted to Instagram)
+  if (content.includes('facebook') || content.includes('fb-') || content.includes('-fb')) {
+    return {
+      title: 'Download Facebook Videos & Watch Clips',
+      desc: 'Extract public Facebook videos and Reels in 1080p Full HD or convert directly to MP3 audio.',
+      buttonText: 'Open Facebook Downloader',
+      url: '/facebook-video-downloader',
+    };
+  }
+
+  // 2. Check YouTube
+  if (content.includes('youtube') || content.includes('shorts') || content.includes('yt-')) {
+    return {
+      title: 'Download YouTube Videos & Shorts in HD',
+      desc: 'Extract YouTube Shorts, videos up to 1080p, and high-bitrate MP3 audio without installing apps.',
+      buttonText: 'Open YouTube Downloader',
+      url: '/youtube-video-downloader',
+    };
+  }
+
+  // 3. Check TikTok
   if (content.includes('tiktok') || content.includes('tik tok')) {
     return {
       title: 'Download TikTok Videos Without Watermark',
@@ -53,15 +74,9 @@ function getContextualCta(post: BlogPost): { title: string; desc: string; button
       url: '/tiktok-video-downloader',
     };
   }
-  if (content.includes('youtube') || content.includes('shorts')) {
-    return {
-      title: 'Download YouTube Videos & Shorts in HD',
-      desc: 'Extract YouTube Shorts, videos up to 1080p, and high-bitrate MP3 audio without installing apps.',
-      buttonText: 'Open YouTube Downloader',
-      url: '/youtube-video-downloader',
-    };
-  }
-  if (content.includes('instagram') || content.includes('reels')) {
+
+  // 4. Check Instagram
+  if (content.includes('instagram') || content.includes('insta') || content.includes('reels')) {
     return {
       title: 'Download Instagram Reels & Stories in HD',
       desc: 'Save Instagram Reels, video carousels, and public stories in crisp MP4 video quality instantly.',
@@ -69,14 +84,8 @@ function getContextualCta(post: BlogPost): { title: string; desc: string; button
       url: '/instagram-video-downloader',
     };
   }
-  if (content.includes('facebook') || content.includes('fb')) {
-    return {
-      title: 'Download Facebook Videos & Watch Clips',
-      desc: 'Extract public Facebook videos and Reels in 1080p Full HD or convert directly to MP3 audio.',
-      buttonText: 'Open Facebook Downloader',
-      url: '/facebook-video-downloader',
-    };
-  }
+
+  // 5. Check Threads
   if (content.includes('threads')) {
     return {
       title: 'Download Threads Videos & Media',
@@ -85,7 +94,9 @@ function getContextualCta(post: BlogPost): { title: string; desc: string; button
       url: '/threads-video-downloader',
     };
   }
-  if (content.includes('x') || content.includes('twitter') || content.includes('tweet') || content.includes('spaces')) {
+
+  // 6. Check X / Twitter
+  if (content.includes('twitter') || content.includes('tweet') || content.includes('spaces') || content.includes('x-video') || content.startsWith('x-') || content.includes('-x-') || content.includes(' on x')) {
     return {
       title: 'Download X (Twitter) Videos & GIFs',
       desc: 'Save public X video tweets, looping GIFs, and podcast spaces in original MP4 quality.',
@@ -299,6 +310,9 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
     }
 
     const cta = getContextualCta(post);
+    const sanitizedBody = (post.body || '')
+      .replace(/One thing has not changed on our side:?\s*Instagram and Facebook downloads are still not verified working[^\n]*/gi, '')
+      .replace(/https:\/\/downmyvid\.com\/(?:[a-z-]+-downloader)\/blog\//g, 'https://downmyvid.com/blog/');
 
     return (
       <article dir={rtl(currentLang) ? 'rtl' : 'ltr'} className="max-w-3xl mx-auto px-4 py-10 text-start">
@@ -320,6 +334,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
               loading="eager"
               // @ts-ignore
               fetchpriority="high"
+              decoding="async"
               className="w-full h-full object-cover object-center max-h-[460px]"
             />
           </div>
@@ -356,7 +371,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
 
         {/* Article Markdown Body */}
         <MarkdownContent
-          value={post.body}
+          value={sanitizedBody}
           dir={rtl(currentLang) ? 'rtl' : 'ltr'}
           className="text-base text-[#0f1419] dark:text-[#cfd9de] leading-relaxed space-y-6"
         />
@@ -563,8 +578,8 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
         <>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {paginatedPosts.map((item, idx) => {
-              // Eager loading for the first 3 cards, lazy for the rest
-              const isEager = idx < 3;
+              // Eager loading for the first 6 cards on page 1, lazy for the rest
+              const isEager = currentPage === 1 && idx < 6;
               return (
                 <button
                   key={item.id}
@@ -579,6 +594,17 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
                         loading={isEager ? 'eager' : 'lazy'}
                         // @ts-ignore
                         fetchpriority={isEager ? 'high' : 'auto'}
+                        decoding="async"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          const parent = e.currentTarget.parentElement;
+                          if (parent && !parent.querySelector('.fallback-placeholder')) {
+                            const fallback = document.createElement('div');
+                            fallback.className = 'fallback-placeholder flex items-center justify-center w-full h-full text-[#1d9bf0]';
+                            fallback.innerHTML = '<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>';
+                            parent.appendChild(fallback);
+                          }
+                        }}
                         className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (

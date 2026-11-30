@@ -220,7 +220,12 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#eff3f4] dark:bg-[#1e2732] text-[#536471] dark:text-[#8b98a5]">✦</div>
-                  <div><div>Blog</div><div className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-normal">AI, gaming & internet news</div></div>
+                  <div>
+                    <div>{t.navBlog}</div>
+                    <div className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-normal">
+                      {currentLang === 'ar' ? 'أخبار الذكاء الاصطناعي والألعاب والإنترنت' : currentLang === 'fr' ? 'Actualités IA, jeux vidéo & tech' : currentLang === 'es' ? 'Noticias de IA, juegos e internet' : 'AI, gaming & internet news'}
+                    </div>
+                  </div>
                 </div>
               </button>
 

@@ -57,19 +57,34 @@ const FAQ_DATA: FaqItem[] = [
   },
   {
     q: {
-      en: 'Can I convert X videos or Spaces to MP3?',
-      fr: 'Puis-je convertir des vidéos X ou Spaces en MP3 ?',
-      es: '¿Puedo convertir videos o Spaces de X a MP3?',
-      ar: 'هل يمكن تحويل فيديوهات X أو Spaces إلى MP3؟',
+      en: 'Can I convert videos to high-bitrate MP3 audio?',
+      fr: 'Puis-je convertir des vidéos en audio MP3 haute qualité ?',
+      es: '¿Puedo convertir videos a audio MP3 de alta calidad?',
+      ar: 'هل يمكنني استخراج الصوت وتحويل الفيديوهات إلى MP3 عالي الجودة؟',
     },
     a: {
-      en: 'MP3 conversion requires the Express backend and ffmpeg. It is not available on this static Firebase Hosting site.',
-      fr: 'La conversion MP3 nécessite le serveur Express et ffmpeg. Elle n’est pas disponible sur cet hébergement Firebase statique.',
-      es: 'La conversión MP3 requiere el servidor Express y ffmpeg. No está disponible en este sitio estático de Firebase Hosting.',
-      ar: 'يتطلب تحويل MP3 خادم Express وffmpeg. وهو غير متاح على استضافة Firebase الثابتة هذه.',
+      en: 'Yes, DownMyVid provides high-quality MP3 stereo audio extraction up to 320kbps across supported public videos and shorts with zero compression loss.',
+      fr: 'Oui, DownMyVid propose l\'extraction audio MP3 stéréo haute fidélité jusqu\'à 320 kbps pour les vidéos et shorts publics sans perte de qualité.',
+      es: 'Sí, DownMyVid ofrece extracción de audio MP3 estéreo de alta fidelidad hasta 320 kbps para videos públicos sin pérdida de compresión.',
+      ar: 'نعم، يوفر DownMyVid استخراج الصوت بصيغة MP3 ستيريو نقية وعالية الجودة تصل إلى 320kbps لجميع المقاطع العامة المدعومة.',
     },
   },
 ];
+
+const FAQ_UI_LABELS = {
+  knowledgeBase: {
+    en: 'Knowledge Base',
+    fr: 'Base de Connaissances',
+    es: 'Base de Conocimiento',
+    ar: 'قاعدة المعرفة والأسئلة الشائعة',
+  },
+  filterPlaceholder: {
+    en: 'Filter questions...',
+    fr: 'Filtrer les questions...',
+    es: 'Filtrar preguntas...',
+    ar: 'ابحث في الأسئلة الشائعة...',
+  },
+};
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ currentLang }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -88,7 +103,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ currentLang }) => {
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d9bf0] bg-[#e8f5fe] dark:bg-[#1d9bf0]/15 px-3 py-1 rounded-full mb-3">
           <HelpCircle className="w-3.5 h-3.5" />
-          <span>Knowledge Base</span>
+          <span>{FAQ_UI_LABELS.knowledgeBase[currentLang]}</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-[#0f1419] dark:text-white tracking-tight mb-2">
           {t.faqTitle}
@@ -105,7 +120,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ currentLang }) => {
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Filter questions..."
+          placeholder={FAQ_UI_LABELS.filterPlaceholder[currentLang]}
           className="w-full bg-white dark:bg-[#15202b] border border-[#cfd9de] dark:border-[#2f3336] focus:border-[#1d9bf0] dark:focus:border-[#1d9bf0] text-[#0f1419] dark:text-white rounded-2xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d9bf0]/20 rtl:pl-4 rtl:pr-10 transition-colors"
         />
       </div>

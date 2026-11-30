@@ -7,8 +7,31 @@ interface HowItWorksStepsProps {
   currentLang: Language;
 }
 
+const STEP_LABELS = {
+  step1Badge: { en: 'Step 01', fr: 'Étape 01', es: 'Paso 01', ar: 'الخطوة 01' },
+  step2Badge: { en: 'Step 02', fr: 'Étape 02', es: 'Paso 02', ar: 'الخطوة 02' },
+  step3Badge: { en: 'Step 03', fr: 'Étape 03', es: 'Paso 03', ar: 'الخطوة 03' },
+  shareMenu: { en: 'Share Menu', fr: 'Menu Partager', es: 'Menú Compartir', ar: 'قائمة المشاركة' },
+  copyLink: { en: 'Copy Video Link', fr: 'Copier le lien vidéo', es: 'Copiar enlace de video', ar: 'نسخ رابط الفيديو' },
+  instantFetch: { en: 'Instant Fetch', fr: 'Analyse Instantanée', es: 'Búsqueda Instantánea', ar: 'جلب فوري' },
+  publicVideo: { en: 'Public Video, Reel or Clip', fr: 'Vidéo publique, Reel ou Clip', es: 'Video público, Reel o Clip', ar: 'فيديو عام، ريلز أو مقطع' },
+  autoDiscovery: { en: 'Automatic Stream Discovery', fr: 'Détection automatique de flux', es: 'Detección automática de transmisiones', ar: 'اكتشاف تدفق الوسائط تلقائياً' },
+  directDownload: { en: 'Direct Device Download', fr: 'Téléchargement direct sur l\'appareil', es: 'Descarga directa al dispositivo', ar: 'تحميل مباشر على جهازك' },
+};
+
 export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang }) => {
   const t = translations[currentLang];
+  const l = {
+    step1Badge: STEP_LABELS.step1Badge[currentLang],
+    step2Badge: STEP_LABELS.step2Badge[currentLang],
+    step3Badge: STEP_LABELS.step3Badge[currentLang],
+    shareMenu: STEP_LABELS.shareMenu[currentLang],
+    copyLink: STEP_LABELS.copyLink[currentLang],
+    instantFetch: STEP_LABELS.instantFetch[currentLang],
+    publicVideo: STEP_LABELS.publicVideo[currentLang],
+    autoDiscovery: STEP_LABELS.autoDiscovery[currentLang],
+    directDownload: STEP_LABELS.directDownload[currentLang],
+  };
 
   return (
     <section className="py-12 sm:py-16 px-4 bg-white dark:bg-[#15202b] border-y border-[#cfd9de] dark:border-[#2f3336] transition-colors">
@@ -29,7 +52,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="bg-[#e8f5fe] dark:bg-[#1d9bf0]/20 text-[#1d9bf0] text-xs font-bold px-3 py-1 rounded-full">
-                  Step 01
+                  {l.step1Badge}
                 </span>
                 <span className="text-3xl font-black text-[#cfd9de] dark:text-[#38444d] tabular-nums">
                   01
@@ -40,11 +63,11 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
               <div className="bg-white dark:bg-[#15202b] rounded-2xl p-4 border border-[#eff3f4] dark:border-[#2f3336] shadow-xs mb-5">
                 <div className="flex items-center justify-between text-[11px] text-[#536471] dark:text-[#8b98a5] mb-2 pb-1 border-b border-[#eff3f4] dark:border-[#2f3336]">
                   <span>tiktok / ig / x / yt</span>
-                  <span className="text-[#1d9bf0] font-semibold">Share Menu</span>
+                  <span className="text-[#1d9bf0] font-semibold">{l.shareMenu}</span>
                 </div>
                 <div className="bg-[#f7f9f9] dark:bg-[#1e2732] p-2.5 rounded-xl flex items-center gap-2 text-xs font-bold text-[#0f1419] dark:text-white">
                   <Share2 className="w-4 h-4 text-[#1d9bf0]" />
-                  <span>Copy Video Link</span>
+                  <span>{l.copyLink}</span>
                 </div>
               </div>
 
@@ -57,7 +80,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             </div>
 
             <div className="pt-4 mt-6 border-t border-[#eff3f4] dark:border-[#2f3336] flex items-center justify-between text-xs text-[#536471] dark:text-[#8b98a5] font-semibold">
-              <span>Public Video, Reel or Clip</span>
+              <span>{l.publicVideo}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </div>
           </div>
@@ -67,7 +90,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="bg-[#e8f5fe] dark:bg-[#1d9bf0]/20 text-[#1d9bf0] text-xs font-bold px-3 py-1 rounded-full">
-                  Step 02
+                  {l.step2Badge}
                 </span>
                 <span className="text-3xl font-black text-[#cfd9de] dark:text-[#38444d] tabular-nums">
                   02
@@ -82,7 +105,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
                 </div>
                 <div className="bg-[#0f1419] dark:bg-[#1d9bf0] text-white text-[11px] font-bold py-1.5 px-3 rounded-lg text-center flex items-center justify-center gap-1">
                   <Zap className="w-3 h-3 text-white" />
-                  <span>Instant Fetch</span>
+                  <span>{l.instantFetch}</span>
                 </div>
               </div>
 
@@ -95,7 +118,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             </div>
 
             <div className="pt-4 mt-6 border-t border-[#eff3f4] dark:border-[#2f3336] flex items-center justify-between text-xs text-[#536471] dark:text-[#8b98a5] font-semibold">
-              <span>Automatic Stream Discovery</span>
+              <span>{l.autoDiscovery}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </div>
           </div>
@@ -105,7 +128,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="bg-[#e8f5fe] dark:bg-[#1d9bf0]/20 text-[#1d9bf0] text-xs font-bold px-3 py-1 rounded-full">
-                  Step 03
+                  {l.step3Badge}
                 </span>
                 <span className="text-3xl font-black text-[#cfd9de] dark:text-[#38444d] tabular-nums">
                   03
@@ -133,7 +156,7 @@ export const HowItWorksSteps: React.FC<HowItWorksStepsProps> = ({ currentLang })
             </div>
 
             <div className="pt-4 mt-6 border-t border-[#eff3f4] dark:border-[#2f3336] flex items-center justify-between text-xs text-[#536471] dark:text-[#8b98a5] font-semibold">
-              <span>Direct Device Download</span>
+              <span>{l.directDownload}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </div>
           </div>

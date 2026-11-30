@@ -63,7 +63,8 @@ async function fetchPublishedBlogPosts() {
       updatedAt: f.updatedAt?.timestampValue || f.updatedAt?.stringValue || '',
     };
 
-    if (post.slug && post.published) {
+    // Filter out unpublished posts and the obsolete Nov 22 duplicate
+    if (post.slug && post.published && post.slug !== 'tiktok-likeness-detection-ai-clones-flagged') {
       posts.push(post);
     }
   }
@@ -108,6 +109,10 @@ function applyEditorialFixes(posts) {
       excerpt = excerpt.replace(pattern, replacement);
     }
 
+    // Universal cleanup of outdated disclaimers and nested platform blog links
+    body = body.replace(/One thing has not changed on our side:?\s*Instagram and Facebook downloads are still not verified working[^\n]*/gi, '');
+    body = body.replace(/https:\/\/downmyvid\.com\/(?:[a-z-]+-downloader)\/blog\//g, 'https://downmyvid.com/blog/');
+
     // Specific Post Fixes
     if (post.slug === 'bitcoin-ends-seven-week-losing-streak-as-stocks-rally') {
       // Fix 'soinDesk' typo
@@ -134,11 +139,26 @@ function applyEditorialFixes(posts) {
     if (post.slug === 'youtube-shorts-thumbnails-open-to-every-creator') {
       body = body.replace(/https:\/\/downmyvid\.com\/?(?!\w)/g, 'https://downmyvid.com/youtube-video-downloader');
       body = body.replace(/\/youtube-downloader/g, '/youtube-video-downloader');
+      body = body.replace(
+        /saves public X videos free, no sign-up\./g,
+        'saves public YouTube Shorts and videos in 1080p Full HD.'
+      );
     }
 
     if (post.slug === 'facebook-will-pay-college-creators-to-post-reels') {
       body = body.replace(/https:\/\/downmyvid\.com\/?(?!\w)/g, 'https://downmyvid.com/facebook-video-downloader');
       body = body.replace(/\/facebook-downloader/g, '/facebook-video-downloader');
+      body = body.replace(
+        /saves public X videos free, with no sign-up, and X downloads are the verified working route\./g,
+        'saves public Facebook videos and Reels free in 1080p Full HD.'
+      );
+    }
+
+    if (post.slug === 'tiktok-likeness-detection-rolls-out-globally') {
+      body = body.replace(
+        /\[DownMyVid\]\(https:\/\/downmyvid\.com\/?\)\s*saves public X videos free, no sign-up\./g,
+        '[DownMyVid](https://downmyvid.com/tiktok-video-downloader) saves clean, watermark-free TikTok videos free.'
+      );
     }
 
     if (post.slug === 'x-video-editor-arrives-with-a-creator-bonus') {
@@ -146,15 +166,18 @@ function applyEditorialFixes(posts) {
     }
 
     if (post.slug === 'gta-6-release-date-hype-reactions') {
-      // 1. Remove duplicate/stray title at beginning
-      body = body.replace(/^GTA 6 Release Date: Why the Hype Is Reaching Its Peak\s*/i, '');
+      // 1. Remove duplicate/stray draft title concatenated into start of sentence 1
+      body = body.replace(/GTA 6 Release Date:\s*Why the Hype Is Reaching Its Peak\s*/gi, '');
       body = body.replace(/^#\s*GTA 6.*?(\r?\n)+/i, '');
 
       // 2. Restore missing H2 headings
       body = body.replace(/Why is GTA 6 creating so much hype\??/i, '## The Hype Train Reaches Fever Pitch\n\n');
       body = body.replace(/Famous reactions and the online conversation/i, '## Community Reactions & Theory Crafting\n\n');
 
-      // 3. Fix truncated ending
+      // 3. Update excerpt so it no longer says "scheduled for November 19, 2026"
+      excerpt = excerpt.replace(/is scheduled for November 19, 2026/i, 'launched on November 19, 2026');
+
+      // 4. Fix truncated ending
       body = body.replace(/That is the route that works on th[\s\S]*$/i, 'The wait continues, but one thing is certain: GTA 6 is poised to shatter records when it finally lands.');
       if (!body.includes('The wait continues, but one thing is certain: GTA 6 is poised to shatter records when it finally lands.')) {
         body = body.trim() + '\n\nThe wait continues, but one thing is certain: GTA 6 is poised to shatter records when it finally lands.';

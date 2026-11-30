@@ -155,7 +155,7 @@ export default function App() {
     setActiveTab(route.tab);
     setBlogSlug(route.blogSlug);
     setCurrentLang(route.lang);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
   // Navigate tab helper
@@ -167,7 +167,7 @@ export default function App() {
     }
     setActiveTab(tab);
     setBlogSlug(undefined);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [currentLang]);
 
   // Handle language change
@@ -178,7 +178,13 @@ export default function App() {
     if (currentPath !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [activeTab]);
+
+  // Instant scroll-to-top on ALL route changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [activeTab, blogSlug]);
 
   // Handle Popstate (Back/Forward in browser)
   useEffect(() => {
@@ -190,7 +196,7 @@ export default function App() {
       setActiveTab(route.tab);
       setBlogSlug(route.blogSlug);
       setCurrentLang(route.lang);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
 
     window.addEventListener('popstate', handlePopState);
