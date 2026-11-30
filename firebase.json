@@ -1,14 +1,46 @@
 {
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/tiktok-downloader",
+        "destination": "/tiktok-video-downloader",
+        "type": 301
+      },
+      {
+        "source": "/threads-downloader",
+        "destination": "/threads-video-downloader",
+        "type": 301
+      },
+      {
+        "source": "/terms-of-service",
+        "destination": "/terms",
+        "type": 301
+      },
+      {
+        "source": "/privacy-policy",
+        "destination": "/privacy",
+        "type": 301
+      },
+      {
+        "source": "/blog/tiktok-likeness-detection-ai-clones-flagged",
+        "destination": "/blog/tiktok-likeness-detection-rolls-out-globally",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
-        "source": "**",
+        "source": "/admin/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/admin",
         "destination": "/index.html"
       }
     ],
@@ -35,6 +67,32 @@
           {
             "key": "Strict-Transport-Security",
             "value": "max-age=31536000; includeSubDomains; preload"
+          }
+        ]
+      },
+      {
+        "source": "/robots.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
           }
         ]
       },
