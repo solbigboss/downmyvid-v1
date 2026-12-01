@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { Navbar, getLocalizedPath } from './components/Navbar';
 import { HeroInput } from './components/HeroInput';
 import { MediaResultCard } from './components/MediaResultCard';
@@ -17,9 +17,12 @@ import { PlatformDownloaderView } from './components/PlatformDownloaderView';
 import { QrCodeModal } from './components/QrCodeModal';
 import { Footer } from './components/Footer';
 import { BlogView } from './components/BlogView';
-import { BlogAdminView } from './components/BlogAdminView';
 import { TermsView } from './components/TermsView';
 import { PrivacyView } from './components/PrivacyView';
+
+const BlogAdminView = lazy(() =>
+  import('./components/BlogAdminView').then((m) => ({ default: m.BlogAdminView }))
+);
 import { Language, ActiveTab, TweetMediaData, MediaFormat, DownloadHistoryItem, ThemeMode } from './types';
 import { extractMedia } from './services/mediaExtractor';
 import { updatePageSeo } from './utils/seo';
@@ -203,8 +206,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO tags & Structured Data
+  // Update SEO tags & Structured Data (BlogView manages its own blog/article SEO & JSON-LD)
   useEffect(() => {
+    if (activeTab === 'blog') return;
+
     const isPlatform = (activeTab === 'x' || activeTab === 'tiktok' || activeTab === 'instagram' || activeTab === 'facebook' || activeTab === 'youtube' || activeTab === 'threads')
       ? (activeTab as PlatformSlug)
       : undefined;
@@ -396,7 +401,9 @@ export default function App() {
             }}
           />
         ) : activeTab === 'admin' ? (
-          <BlogAdminView currentLang={currentLang} />
+          <Suspense fallback={<div className="max-w-xl mx-auto px-4 py-20 text-center text-sm font-bold text-[#536471]">Loading admin dashboard...</div>}>
+            <BlogAdminView currentLang={currentLang} />
+          </Suspense>
         ) : activeTab === 'guides' ? (
           <GuidesView
             currentLang={currentLang}

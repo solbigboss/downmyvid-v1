@@ -11,13 +11,13 @@ import {
   where,
 } from 'firebase/firestore';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { auth, db, storage } from '../firebase';
+import { db, getCurrentAuthUser, storage } from '../firebase';
 import { BlogPost, BLOG_ADMIN_EMAIL } from '../data/blog';
 
 const postsCollection = collection(db, 'blogPosts');
 
 function requireAdmin() {
-  const user = auth.currentUser;
+  const user = getCurrentAuthUser();
   if (!user || user.email?.toLowerCase() !== BLOG_ADMIN_EMAIL) {
     throw new Error('Sign in with the blog administrator Google account to manage posts.');
   }

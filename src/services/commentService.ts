@@ -10,7 +10,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { auth, db } from '../firebase';
+import { db, getCurrentAuthUser } from '../firebase';
 import { BlogComment, CreateCommentDTO, CommentStatus } from '../types';
 import { resolveApiUrl } from './mediaExtractor';
 import { BLOG_ADMIN_EMAIL } from '../data/blog';
@@ -18,7 +18,7 @@ import { BLOG_ADMIN_EMAIL } from '../data/blog';
 const commentsCollection = collection(db, 'comments');
 
 function requireAdminUser() {
-  const user = auth.currentUser;
+  const user = getCurrentAuthUser();
   if (!user || user.email?.toLowerCase() !== BLOG_ADMIN_EMAIL) {
     throw new Error('Sign in with the blog administrator Google account to moderate comments.');
   }

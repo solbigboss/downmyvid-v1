@@ -3,6 +3,7 @@ import { PLATFORMS_CONFIG, PlatformSlug } from '../data/platforms';
 import { BlogPost } from '../data/blog';
 
 const BASE_URL = 'https://downmyvid.com';
+const DEFAULT_OG_IMAGE = `${BASE_URL}/assets/viralx_logo.jpg`;
 
 export function getCanonicalUrl(path: string, lang: Language): string {
   const clean = path.replace(/^\/+|\/+$/g, '');
@@ -17,9 +18,11 @@ export function updatePageSeo(params: {
   lang: Language;
   platformSlug?: PlatformSlug;
   blogPost?: BlogPost | null;
+  blogPosts?: BlogPost[];
+  blogSlug?: string;
   isNotFound?: boolean;
 }) {
-  const { activeTab, lang, platformSlug, blogPost, isNotFound } = params;
+  const { activeTab, lang, platformSlug, blogPost, blogPosts, blogSlug, isNotFound } = params;
 
   // 1. Robots handling
   let robotsTag = document.querySelector('meta[name="robots"]');
@@ -40,7 +43,7 @@ export function updatePageSeo(params: {
   let description =
     'Download public videos in HD MP4 from TikTok, YouTube, Instagram, X (Twitter), Facebook, and Threads. Free, fast, zero ad redirects, and no sign-up required.';
   let relativePath = '';
-  let ogImage = 'https://downmyvid.com/favicon.svg';
+  let ogImage = DEFAULT_OG_IMAGE;
 
   if (isNotFound) {
     title = 'Page Not Found (404) | DownMyVid';
@@ -226,7 +229,7 @@ export function updatePageSeo(params: {
         url: BASE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${BASE_URL}/favicon.svg`,
+          url: DEFAULT_OG_IMAGE,
         },
       },
       mainEntityOfPage: {
@@ -242,6 +245,65 @@ export function updatePageSeo(params: {
         { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` },
         { '@type': 'ListItem', position: 3, name: blogPost.title, item: canonicalUrl },
+      ],
+    });
+  } else if (activeTab === 'blog' && !blogSlug && !isNotFound) {
+    const blogPostsSchemaList = (blogPosts || []).slice(0, 20).map((item) => ({
+      '@type': 'BlogPosting',
+      headline: item.title,
+      description: item.excerpt,
+      image: item.imageUrl || DEFAULT_OG_IMAGE,
+      url: getCanonicalUrl(`blog/${encodeURIComponent(item.slug)}`, lang),
+      datePublished: item.publishedAt,
+      dateModified: item.updatedAt || item.publishedAt,
+      author: {
+        '@type': 'Organization',
+        name: 'DownMyVid Editorial Team',
+        url: BASE_URL,
+      },
+    }));
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: title,
+      description,
+      url: canonicalUrl,
+      publisher: {
+        '@type': 'Organization',
+        name: 'DownMyVid',
+        url: BASE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: DEFAULT_OG_IMAGE,
+        },
+      },
+      ...(blogPostsSchemaList.length > 0 ? { blogPost: blogPostsSchemaList } : {}),
+    });
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl },
+      ],
+    });
+  } else if (activeTab === 'guides' || activeTab === 'privacy' || activeTab === 'terms') {
+    const pageName = activeTab === 'guides' ? 'Guides' : activeTab === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: canonicalUrl,
+    });
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+        { '@type': 'ListItem', position: 2, name: pageName, item: canonicalUrl },
       ],
     });
   } else if (activeTab === 'home' || platformSlug || activeTab in PLATFORMS_CONFIG) {

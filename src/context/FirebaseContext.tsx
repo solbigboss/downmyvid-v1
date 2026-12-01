@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { User, onAuthStateChanged } from 'firebase/auth';
+import type { User } from 'firebase/auth';
 import {
   collection,
   doc,
@@ -10,7 +10,7 @@ import {
   orderBy,
   limit,
 } from 'firebase/firestore';
-import { auth, db, loginWithGoogle, logoutUser, handleFirestoreError, OperationType } from '../firebase';
+import { db, getFirebaseAuth, loginWithGoogle, logoutUser, handleFirestoreError, OperationType } from '../firebase';
 import { DownloadHistoryItem } from '../types';
 
 interface FirebaseContextType {
@@ -32,11 +32,19 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [cloudHistory, setCloudHistory] = useState<DownloadHistoryItem[]>([]);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
-      setAuthLoading(false);
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    Promise.all([import('firebase/auth'), getFirebaseAuth()]).then(([{ onAuthStateChanged }, auth]) => {
+      if (cancelled) return;
+      unsubscribe = onAuthStateChanged(auth, (user) => {
+        setCurrentUser(user);
+        setAuthLoading(false);
+      });
     });
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   // Listen for user downloads when authenticated

@@ -7,8 +7,8 @@ import {
   X, Layers, Newspaper, TrendingUp, Sparkles, Gamepad2, Tag, ChevronLeft, ChevronRight,
   ChevronsLeft, ChevronsRight, Edit3, ArrowRight, Check, SlidersHorizontal
 } from 'lucide-react';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, loginWithGoogle, logoutUser } from '../firebase';
+import type { User } from 'firebase/auth';
+import { getCurrentAuthUser, getFirebaseAuth, loginWithGoogle, logoutUser } from '../firebase';
 import { BlogPost, BLOG_ADMIN_EMAIL } from '../data/blog';
 import { listAdminPosts, removePost, savePost, uploadBlogImage } from '../services/blogService';
 import {
@@ -109,7 +109,7 @@ interface BlogAdminViewProps { currentLang: Language; }
 export const BlogAdminView: React.FC<BlogAdminViewProps> = ({ currentLang }) => {
   const copy = blogCopy[currentLang];
   const isRtl = currentLang === 'ar';
-  const [user, setUser] = useState<User | null>(auth.currentUser);
+  const [user, setUser] = useState<User | null>(() => getCurrentAuthUser());
 
   // Tabs: 'posts' | 'comments'
   const [activeTab, setActiveTab] = useState<'posts' | 'comments'>('posts');
@@ -141,7 +141,18 @@ export const BlogAdminView: React.FC<BlogAdminViewProps> = ({ currentLang }) => 
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [commentActionId, setCommentActionId] = useState<string | null>(null);
 
-  useEffect(() => onAuthStateChanged(auth, setUser), []);
+  useEffect(() => {
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    Promise.all([import('firebase/auth'), getFirebaseAuth()]).then(([{ onAuthStateChanged }, auth]) => {
+      if (cancelled) return;
+      unsubscribe = onAuthStateChanged(auth, setUser);
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
+  }, []);
 
   // Dismiss suggestions on outside click
   useEffect(() => {

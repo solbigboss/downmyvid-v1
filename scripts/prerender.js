@@ -9,6 +9,7 @@ const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
 const BASE_URL = 'https://downmyvid.com';
+const DEFAULT_OG_IMAGE = `${BASE_URL}/assets/viralx_logo.jpg`;
 const EXCLUDE_FINANCE_FROM_SITEMAP = true;
 
 // 1. Fetch all published blog posts from Firestore REST API
@@ -439,6 +440,16 @@ function markdownToHtml(md) {
     .join('\n');
 }
 
+// Safely serialize JSON for inline <script> injection
+function safeJsonForScript(data) {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 // Build pre-rendered HTML page
 function buildHtmlPage(template, options) {
   const {
@@ -447,10 +458,11 @@ function buildHtmlPage(template, options) {
     canonicalUrl,
     lang,
     robots = 'index, follow',
-    ogImage = 'https://downmyvid.com/favicon.svg',
+    ogImage = DEFAULT_OG_IMAGE,
     ogType = 'website',
     hreflangs = [],
     jsonLd = null,
+    initialStateScript = '',
     bodyHtml = '',
   } = options;
 
@@ -458,64 +470,71 @@ function buildHtmlPage(template, options) {
 
   // Set html lang and dir attributes
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
+  html = html.replace(/<html[^>]*>/i, () => `<html lang="${lang}" dir="${dir}">`);
 
   // Replace title
-  html = html.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = html.replace(/<title>.*?<\/title>/i, () => `<title>${escapeHtml(title)}</title>`);
 
   // Replace or inject description
   if (html.includes('<meta name="description"')) {
-    html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeHtml(description)}" />`);
+    html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${escapeHtml(description)}" />`);
   } else {
-    html = html.replace('</head>', `  <meta name="description" content="${escapeHtml(description)}" />\n</head>`);
+    html = html.replace('</head>', () => `  <meta name="description" content="${escapeHtml(description)}" />\n</head>`);
   }
 
   // Replace or inject robots
   if (html.includes('<meta name="robots"')) {
-    html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${robots}" />`);
+    html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="robots" content="${robots}" />`);
   } else {
-    html = html.replace('</head>', `  <meta name="robots" content="${robots}" />\n</head>`);
+    html = html.replace('</head>', () => `  <meta name="robots" content="${robots}" />\n</head>`);
   }
 
   // Replace or inject canonical link
   if (html.includes('<link rel="canonical"')) {
-    html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+    html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${canonicalUrl}" />`);
   } else {
-    html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
+    html = html.replace('</head>', () => `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
   }
 
   // Replace OG tags
-  html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeHtml(title)}" />`);
-  html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${escapeHtml(description)}" />`);
-  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
-  html = html.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${ogType}" />`);
-  html = html.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${ogImage}" />`);
+  html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${escapeHtml(title)}" />`);
+  html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${escapeHtml(description)}" />`);
+  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${canonicalUrl}" />`);
+  html = html.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:type" content="${ogType}" />`);
+  html = html.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${ogImage}" />`);
 
   // Replace Twitter tags
-  html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
-  html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${escapeHtml(description)}" />`);
-  html = html.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${ogImage}" />`);
+  html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
+  html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtml(description)}" />`);
+  html = html.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${ogImage}" />`);
 
   // Build hreflang link tags
   let hreflangHtml = '';
   for (const h of hreflangs) {
     hreflangHtml += `  <link rel="alternate" hreflang="${h.code}" href="${h.href}" />\n`;
   }
-  html = html.replace('</head>', `${hreflangHtml}</head>`);
+  html = html.replace('</head>', () => `${hreflangHtml}</head>`);
 
   // Replace or inject JSON-LD
   if (jsonLd) {
-    const jsonLdString = JSON.stringify(jsonLd);
+    const jsonLdString = safeJsonForScript(jsonLd);
     if (html.includes('id="downmyvid-jsonld"')) {
-      html = html.replace(/<script\s+type="application\/ld\+json"\s+id="downmyvid-jsonld">[\s\S]*?<\/script>/i, `<script type="application/ld+json" id="downmyvid-jsonld">${jsonLdString}</script>`);
+      html = html.replace(/<script\s+type="application\/ld\+json"\s+id="downmyvid-jsonld">[\s\S]*?<\/script>/i, () => `<script type="application/ld+json" id="downmyvid-jsonld">${jsonLdString}</script>`);
     } else {
-      html = html.replace('</head>', `  <script type="application/ld+json" id="downmyvid-jsonld">${jsonLdString}</script>\n</head>`);
+      html = html.replace('</head>', () => `  <script type="application/ld+json" id="downmyvid-jsonld">${jsonLdString}</script>\n</head>`);
     }
+  } else if (html.includes('id="downmyvid-jsonld"')) {
+    html = html.replace(/<script\s+type="application\/ld\+json"\s+id="downmyvid-jsonld">[\s\S]*?<\/script>/i, () => `<script type="application/ld+json" id="downmyvid-jsonld"></script>`);
+  }
+
+  // Inject initial hydration payload before closing </head>
+  if (initialStateScript) {
+    html = html.replace('</head>', () => `  <script>${initialStateScript}</script>\n</head>`);
   }
 
   // Inject body HTML into <div id="root">
   if (bodyHtml) {
-    html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${bodyHtml}</div>`);
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, () => `<div id="root">${bodyHtml}</div>`);
   }
 
   return html;
@@ -588,6 +607,7 @@ async function run() {
   // A. Pre-render Static Pages (Home, Guides, Blog, Privacy, Terms)
   for (const route of STATIC_ROUTES) {
     const isHome = route.path === '';
+    const isBlogIndex = route.path === 'blog';
     const canonical = isHome ? `${BASE_URL}/` : `${BASE_URL}/${route.path}`;
     registerSitemapUrl(canonical, route.path, isHome ? '1.0' : '0.8', isHome ? 'daily' : 'weekly');
 
@@ -598,6 +618,110 @@ async function run() {
       const title = route.title[lang] || route.title.en;
       const description = route.desc[lang] || route.desc.en;
       const h1Text = route.h1[lang] || route.h1.en;
+
+      let mainContentHtml = `
+          <main class="flex-1 py-12 px-4 max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(h1Text)}</h1>
+            <p class="text-[#536471] dark:text-[#8b98a5] text-base mb-8 max-w-2xl mx-auto">${escapeHtml(description)}</p>
+          </main>`;
+
+      let initialStateScript = '';
+      let jsonLd = null;
+
+      if (isHome) {
+        jsonLd = {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: 'DownMyVid',
+          url: BASE_URL,
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'All',
+          description,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        };
+      } else if (isBlogIndex) {
+        const prefix = lang === 'en' ? '' : `/${lang}`;
+        const articleCardsHtml = posts
+          .map((item) => {
+            const href = `${prefix}/blog/${encodeURIComponent(item.slug)}`;
+            const dateStr = item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+            return `
+              <a href="${href}" class="flex flex-col rounded-3xl overflow-hidden border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] text-left">
+                ${item.imageUrl ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" loading="eager" class="h-44 w-full object-cover" />` : ''}
+                <div class="p-4 flex-1 flex flex-col">
+                  <div class="text-xs text-[#536471] mb-2">${escapeHtml(item.category || 'News')} • ${escapeHtml(dateStr)}</div>
+                  <h2 class="text-base font-black text-[#0f1419] dark:text-white mb-2">${escapeHtml(item.title)}</h2>
+                  <p class="text-xs text-[#536471] dark:text-[#8b98a5]">${escapeHtml(item.excerpt)}</p>
+                </div>
+              </a>`;
+          })
+          .join('\n');
+
+        mainContentHtml = `
+          <main class="flex-1 py-10 px-4 max-w-6xl mx-auto w-full">
+            <div class="mx-auto mb-8 max-w-3xl text-center">
+              <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(h1Text)}</h1>
+              <p class="text-[#536471] dark:text-[#8b98a5] text-base max-w-2xl mx-auto">${escapeHtml(description)}</p>
+            </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              ${articleCardsHtml}
+            </div>
+          </main>`;
+
+        initialStateScript = `window.__INITIAL_BLOG_POSTS__=${safeJsonForScript(posts)};`;
+
+        jsonLd = [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: title,
+            description,
+            url: canonicalUrl,
+            publisher: {
+              '@type': 'Organization',
+              name: 'DownMyVid',
+              url: BASE_URL,
+              logo: { '@type': 'ImageObject', url: DEFAULT_OG_IMAGE },
+            },
+            blogPost: posts.slice(0, 20).map((item) => ({
+              '@type': 'BlogPosting',
+              headline: item.title,
+              description: item.excerpt,
+              image: item.imageUrl || DEFAULT_OG_IMAGE,
+              url: `${BASE_URL}${prefix}/blog/${encodeURIComponent(item.slug)}`,
+              datePublished: item.publishedAt,
+              dateModified: item.updatedAt || item.publishedAt,
+              author: { '@type': 'Organization', name: 'DownMyVid Editorial Team', url: BASE_URL },
+            })),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl },
+            ],
+          },
+        ];
+      } else {
+        jsonLd = [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: title,
+            description,
+            url: canonicalUrl,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+              { '@type': 'ListItem', position: 2, name: h1Text, item: canonicalUrl },
+            ],
+          },
+        ];
+      }
 
       const bodyHtml = `
         <div class="min-h-screen flex flex-col bg-[#f7f9f9] dark:bg-black text-[#0f1419] dark:text-white">
@@ -612,29 +736,12 @@ async function run() {
               </nav>
             </div>
           </header>
-          <main class="flex-1 py-12 px-4 max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(h1Text)}</h1>
-            <p class="text-[#536471] dark:text-[#8b98a5] text-base mb-8 max-w-2xl mx-auto">${escapeHtml(description)}</p>
-          </main>
+          ${mainContentHtml}
           <footer class="py-8 border-t border-[#cfd9de] dark:border-[#2f3336] text-center text-xs text-[#536471]">
             <p>© ${new Date().getFullYear()} DownMyVid. All rights reserved.</p>
           </footer>
         </div>
       `;
-
-      let jsonLd = null;
-      if (isHome) {
-        jsonLd = {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'DownMyVid',
-          url: BASE_URL,
-          applicationCategory: 'MultimediaApplication',
-          operatingSystem: 'All',
-          description,
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        };
-      }
 
       const html = buildHtmlPage(baseTemplate, {
         title,
@@ -643,6 +750,7 @@ async function run() {
         lang,
         hreflangs: getHreflangs(route.path),
         jsonLd,
+        initialStateScript,
         bodyHtml,
       });
 
@@ -739,10 +847,20 @@ async function run() {
     for (const lang of LANGS) {
       const localizedPath = lang === 'en' ? relativePath : `${lang}/${relativePath}`;
       const canonicalUrl = lang === 'en' ? `${BASE_URL}/${relativePath}` : `${BASE_URL}/${lang}/${relativePath}`;
+      const prefix = lang === 'en' ? '' : `/${lang}`;
+      const relatedHtml = posts
+        .filter((p) => p.slug !== post.slug && (p.category === post.category || !post.category))
+        .slice(0, 3)
+        .map(
+          (item) =>
+            `<a href="${prefix}/blog/${encodeURIComponent(item.slug)}" class="block p-3 rounded-2xl border border-[#cfd9de] dark:border-[#2f3336]"><h4 class="text-xs font-black">${escapeHtml(item.title)}</h4></a>`
+        )
+        .join('\n');
 
       const bodyHtml = `
         <article class="max-w-3xl mx-auto px-4 py-10">
-          ${post.imageUrl ? `<img src="${post.imageUrl}" alt="${escapeHtml(post.title)}" loading="eager" fetchpriority="high" class="w-full max-h-[460px] object-cover rounded-3xl mb-8" />` : ''}
+          <div class="mb-6"><a href="${prefix}/blog" class="text-sm font-bold text-[#1d9bf0]">← Back to Blog</a></div>
+          ${post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" loading="eager" fetchpriority="high" class="w-full max-h-[460px] object-cover rounded-3xl mb-8" />` : ''}
           <div class="mb-3"><span class="text-xs font-bold uppercase text-[#1d9bf0]">${escapeHtml(post.category)}</span></div>
           <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(post.title)}</h1>
           <div class="flex items-center gap-3 text-xs text-[#536471] mb-8 pb-4 border-b border-[#eff3f4] dark:border-[#2f3336]">
@@ -757,6 +875,7 @@ async function run() {
             <h3 class="font-extrabold text-sm mb-1">DownMyVid Editorial Team</h3>
             <p class="text-xs text-[#536471] dark:text-[#8b98a5]">Written and fact-checked by DownMyVid's specialized media analysts and technical architects.</p>
           </div>
+          ${relatedHtml ? `<div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">${relatedHtml}</div>` : ''}
         </article>
       `;
 
@@ -766,7 +885,7 @@ async function run() {
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.excerpt,
-          image: post.imageUrl || 'https://downmyvid.com/favicon.svg',
+          image: post.imageUrl || DEFAULT_OG_IMAGE,
           datePublished: post.publishedAt,
           dateModified: post.updatedAt || post.publishedAt,
           author: {
@@ -778,7 +897,7 @@ async function run() {
             '@type': 'Organization',
             name: 'DownMyVid',
             url: BASE_URL,
-            logo: { '@type': 'ImageObject', url: `${BASE_URL}/favicon.svg` },
+            logo: { '@type': 'ImageObject', url: DEFAULT_OG_IMAGE },
           },
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
         },
@@ -798,10 +917,11 @@ async function run() {
         description,
         canonicalUrl,
         lang,
-        ogImage: post.imageUrl || 'https://downmyvid.com/favicon.svg',
+        ogImage: post.imageUrl || DEFAULT_OG_IMAGE,
         ogType: 'article',
         hreflangs: getHreflangs(relativePath),
         jsonLd,
+        initialStateScript: `window.__INITIAL_BLOG_POST__=${safeJsonForScript(post)};`,
         bodyHtml,
       });
 

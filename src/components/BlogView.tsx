@@ -18,12 +18,38 @@ import { MarkdownContent } from './MarkdownContent';
 import { BlogCommentSection } from './BlogCommentSection';
 import { Language } from '../types';
 import { blogCopy } from '../data/blogCopy';
+import { updatePageSeo } from '../utils/seo';
+
+declare global {
+  interface Window {
+    __INITIAL_BLOG_POSTS__?: BlogPost[];
+    __INITIAL_BLOG_POST__?: BlogPost | null;
+  }
+}
 
 interface BlogViewProps {
   slug?: string;
   currentLang: Language;
   onBack: () => void;
   onOpenPost: (slug: string) => void;
+}
+
+function getInitialBlogPosts(): BlogPost[] {
+  if (typeof window !== 'undefined' && Array.isArray(window.__INITIAL_BLOG_POSTS__)) {
+    return window.__INITIAL_BLOG_POSTS__;
+  }
+  return [];
+}
+
+function getInitialBlogPost(slug?: string): BlogPost | null {
+  if (!slug || typeof window === 'undefined') return null;
+  if (window.__INITIAL_BLOG_POST__ && window.__INITIAL_BLOG_POST__.slug === slug) {
+    return window.__INITIAL_BLOG_POST__;
+  }
+  if (Array.isArray(window.__INITIAL_BLOG_POSTS__)) {
+    return window.__INITIAL_BLOG_POSTS__.find((p) => p.slug === slug) ?? null;
+  }
+  return null;
 }
 
 const rtl = (language: Language) => language === 'ar';
@@ -115,9 +141,12 @@ function getContextualCta(post: BlogPost): { title: string; desc: string; button
 
 export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, onOpenPost }) => {
   const copy = blogCopy[currentLang];
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState<BlogPost[]>(() => getInitialBlogPosts());
+  const [post, setPost] = useState<BlogPost | null>(() => getInitialBlogPost(slug));
+  const [loading, setLoading] = useState<boolean>(() => {
+    if (slug) return getInitialBlogPost(slug) === null;
+    return getInitialBlogPosts().length === 0;
+  });
   const [error, setError] = useState<string | null>(null);
 
   // Search & Filtering state
@@ -130,34 +159,81 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
 
   useEffect(() => {
     let isCancelled = false;
-    setLoading(true);
     setError(null);
-    setPost(null);
 
     if (slug) {
+      const cached =
+        (typeof window !== 'undefined' && window.__INITIAL_BLOG_POST__?.slug === slug
+          ? window.__INITIAL_BLOG_POST__
+          : null) ||
+        posts.find((p) => p.slug === slug) ||
+        getInitialBlogPost(slug);
+
+      if (cached) {
+        setPost(cached);
+        setLoading(false);
+      } else {
+        setPost(null);
+        setLoading(true);
+      }
+
       getPublishedPost(slug)
         .then((found) => {
           if (!isCancelled) {
-            setPost(found);
-            // Also fetch all posts for related posts module
-            listPublishedPosts().then((all) => {
-              if (!isCancelled) setPosts(all);
-            });
+            if (found) {
+              setPost((prev) => {
+                // Keep pre-rendered/cleaned editorial version if Firestore doc has not changed
+                if (prev && prev.slug === found.slug && prev.updatedAt && prev.updatedAt === found.updatedAt) {
+                  return prev;
+                }
+                return found;
+              });
+            } else if (!cached) {
+              setPost(null);
+            }
           }
         })
         .catch((err) => {
-          if (!isCancelled) setError(err instanceof Error ? err.message : 'Unable to load post.');
+          if (!isCancelled && !cached) {
+            setError(err instanceof Error ? err.message : 'Unable to load post.');
+          }
         })
         .finally(() => {
           if (!isCancelled) setLoading(false);
         });
+
+      // Silently refresh full posts list for Related Articles if needed
+      if (posts.length === 0) {
+        listPublishedPosts()
+          .then((all) => {
+            if (!isCancelled && all.length > 0) setPosts(all);
+          })
+          .catch(() => {
+            // Related posts are optional; ignore silent refresh failure
+          });
+      }
     } else {
+      const hasInitial = posts.length > 0 || getInitialBlogPosts().length > 0;
+      if (!hasInitial) {
+        setLoading(true);
+      }
+
       listPublishedPosts()
         .then((all) => {
-          if (!isCancelled) setPosts(all);
+          if (!isCancelled && all.length > 0) {
+            setPosts((prev) => {
+              // Avoid clobbering pre-rendered cleaned posts if count & newest updatedAt match
+              if (prev.length === all.length && prev[0]?.updatedAt && prev[0]?.updatedAt === all[0]?.updatedAt) {
+                return prev;
+              }
+              return all;
+            });
+          }
         })
         .catch((err) => {
-          if (!isCancelled) setError(err instanceof Error ? err.message : 'Unable to load blog.');
+          if (!isCancelled && !hasInitial) {
+            setError(err instanceof Error ? err.message : 'Unable to load blog.');
+          }
         })
         .finally(() => {
           if (!isCancelled) setLoading(false);
@@ -169,49 +245,27 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
     };
   }, [slug]);
 
-  // Handle meta tags & noindex for missing post
+  // Synchronize SEO metadata & JSON-LD (Blog + BreadcrumbList on /blog, BlogPosting + BreadcrumbList on /blog/:slug)
   useEffect(() => {
-    if (!slug) return;
-
-    if (!loading && !post) {
-      document.title = 'Page Not Found | DownMyVid';
-      let metaRobots = document.querySelector('meta[name="robots"]');
-      if (!metaRobots) {
-        metaRobots = document.createElement('meta');
-        metaRobots.setAttribute('name', 'robots');
-        document.head.appendChild(metaRobots);
-      }
-      metaRobots.setAttribute('content', 'noindex, nofollow');
-      return;
+    if (slug) {
+      if (loading) return;
+      updatePageSeo({
+        activeTab: 'blog',
+        lang: currentLang,
+        blogPost: post,
+        blogSlug: slug,
+        isNotFound: !post,
+      });
+    } else {
+      updatePageSeo({
+        activeTab: 'blog',
+        lang: currentLang,
+        blogPost: null,
+        blogPosts: posts,
+        isNotFound: false,
+      });
     }
-
-    if (post) {
-      document.title = `${post.title} | DownMyVid Blog`;
-      const description = document.querySelector('meta[name="description"]');
-      description?.setAttribute('content', post.excerpt);
-
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonical);
-      }
-      canonical.setAttribute('href', `https://downmyvid.com/blog/${encodeURIComponent(post.slug)}`);
-
-      let socialTitle = document.querySelector('meta[property="og:title"]');
-      if (socialTitle) socialTitle.setAttribute('content', `${post.title} | DownMyVid Blog`);
-      let socialDescription = document.querySelector('meta[property="og:description"]');
-      if (socialDescription) socialDescription.setAttribute('content', post.excerpt);
-      let socialImage = document.querySelector('meta[property="og:image"]');
-      if (socialImage && post.imageUrl) socialImage.setAttribute('content', post.imageUrl);
-
-      // Remove noindex if present on successful load
-      const robots = document.querySelector('meta[name="robots"]');
-      if (robots && robots.getAttribute('content') === 'noindex, nofollow') {
-        robots.remove();
-      }
-    }
-  }, [slug, post, loading]);
+  }, [slug, post, posts, loading, currentLang]);
 
   // Close search suggestions on outside click
   useEffect(() => {
@@ -415,11 +469,19 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
               Related Articles
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {relatedPosts.map((item) => (
-                <button
+              {relatedPosts.map((item) => {
+                const postHref = `${currentLang === 'en' ? '' : `/${currentLang}`}/blog/${encodeURIComponent(item.slug)}`;
+                return (
+                <a
                   key={item.id}
-                  onClick={() => onOpenPost(item.slug)}
-                  className="rounded-2xl border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] p-3 text-left rtl:text-right transition-all group shadow-xs"
+                  href={postHref}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onOpenPost(item.slug);
+                    }
+                  }}
+                  className="block rounded-2xl border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] p-3 text-left rtl:text-right transition-all group shadow-xs"
                 >
                   <div className="h-28 w-full rounded-xl overflow-hidden bg-[#f7f9f9] dark:bg-[#1e2732] mb-3">
                     {item.imageUrl ? (
@@ -434,8 +496,9 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
                     {item.title}
                   </h3>
                   <span className="text-[10px] text-[#536471] dark:text-[#8b98a5]">{dateLabel(item.publishedAt)}</span>
-                </button>
-              ))}
+                </a>
+                );
+              })}
             </div>
           </div>
         )}
@@ -580,10 +643,17 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
             {paginatedPosts.map((item, idx) => {
               // Eager loading for the first 6 cards on page 1, lazy for the rest
               const isEager = currentPage === 1 && idx < 6;
+              const postHref = `${currentLang === 'en' ? '' : `/${currentLang}`}/blog/${encodeURIComponent(item.slug)}`;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => onOpenPost(item.slug)}
+                  href={postHref}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onOpenPost(item.slug);
+                    }
+                  }}
                   className="flex flex-col rounded-3xl overflow-hidden border border-[#cfd9de] dark:border-[#2f3336] bg-white dark:bg-[#15202b] hover:border-[#1d9bf0] transition-all hover:shadow-md text-left rtl:text-right group"
                 >
                   <div className="flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[#f7f9f9] dark:bg-[#1e2732] relative">
@@ -634,7 +704,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ slug, currentLang, onBack, o
                       <ArrowLeft className="w-3.5 h-3.5 rotate-180 rtl:rotate-0 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                     </div>
                   </div>
-                </button>
+                </a>
               );
             })}
           </div>
