@@ -2,6 +2,7 @@
   "hosting": {
     "public": "dist",
     "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -42,6 +43,22 @@
       {
         "source": "/admin",
         "destination": "/index.html"
+      },
+      {
+        "source": "/blog/**",
+        "destination": "/blog-fallback.html"
+      },
+      {
+        "source": "/fr/blog/**",
+        "destination": "/blog-fallback.html"
+      },
+      {
+        "source": "/es/blog/**",
+        "destination": "/blog-fallback.html"
+      },
+      {
+        "source": "/ar/blog/**",
+        "destination": "/blog-fallback.html"
       }
     ],
     "headers": [

@@ -22,6 +22,26 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG_PATH = join(ROOT, 'firebase-applet-config.json');
 const SITEMAP_PATH = join(ROOT, 'public', 'sitemap.xml');
 const SITE = 'https://downmyvid.com';
+const EXCLUDE_FINANCE_FROM_SITEMAP = true;
+const LANGS = ['en', 'fr', 'es', 'ar'];
+
+function normalizePath(path) {
+  if (!path || path === '/') return '/';
+  return `/${path.replace(/^\/+|\/+$/g, '')}`;
+}
+
+function getHreflangs(path) {
+  const clean = normalizePath(path).replace(/^\/+/, '');
+  const res = LANGS.map((l) => ({
+    code: l,
+    href: l === 'en' ? (clean ? `${SITE}/${clean}` : `${SITE}/`) : clean ? `${SITE}/${l}/${clean}` : `${SITE}/${l}`,
+  }));
+  res.push({
+    code: 'x-default',
+    href: clean ? `${SITE}/${clean}` : `${SITE}/`,
+  });
+  return res;
+}
 
 // Static pages and their lastmod dates, kept from the hand-built sitemap.
 // "/" and "/blog" get the newest article date instead (set below).
@@ -76,9 +96,11 @@ async function fetchPublishedPosts(config) {
   for (const row of rows) {
     const doc = row.document;
     if (!doc || !doc.fields) continue;
-    const slug = doc.fields.slug?.stringValue ?? '';
+    const slug = (doc.fields.slug?.stringValue ?? '').replace(/^\/+|\/+$/g, '');
     if (!SLUG_RE.test(slug)) continue;
     if (slug === 'tiktok-likeness-detection-ai-clones-flagged') continue;
+    const category = doc.fields.category?.stringValue ?? 'News';
+    if (EXCLUDE_FINANCE_FROM_SITEMAP && (category === 'Finance' || slug.startsWith('bitcoin'))) continue;
     const publishedAt = doc.fields.publishedAt?.stringValue ?? doc.fields.publishedAt?.timestampValue ?? doc.updateTime ?? '';
     if (typeof publishedAt !== 'string' || publishedAt.length < 10) continue;
     posts.push({ slug, publishedAt, lastmod: publishedAt.slice(0, 10) });
@@ -99,28 +121,36 @@ function buildSitemap(posts) {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<!-- Generated ${today} by scripts/generate-sitemap.mjs: ${STATIC_PAGES.length} static pages + ${posts.length} articles = ${STATIC_PAGES.length + posts.length} URLs. -->`,
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ];
   for (const page of STATIC_PAGES) {
+    const normalized = normalizePath(page.path);
     const lastmod = page.lastmod ?? newest;
     lines.push(
       '  <url>',
-      `    <loc>${SITE}${escapeXml(page.path)}</loc>`,
+      `    <loc>${SITE}${escapeXml(normalized)}</loc>`,
       `    <lastmod>${lastmod}</lastmod>`,
       `    <changefreq>${page.changefreq}</changefreq>`,
       `    <priority>${page.priority}</priority>`,
-      '  </url>',
     );
+    for (const alt of getHreflangs(normalized)) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="${alt.code}" href="${escapeXml(alt.href)}" />`);
+    }
+    lines.push('  </url>');
   }
   for (const post of posts) {
+    const articlePath = `/blog/${post.slug}`;
     lines.push(
       '  <url>',
-      `    <loc>${SITE}/blog/${escapeXml(post.slug)}</loc>`,
+      `    <loc>${SITE}${escapeXml(articlePath)}</loc>`,
       `    <lastmod>${post.lastmod}</lastmod>`,
       '    <changefreq>monthly</changefreq>',
       '    <priority>0.7</priority>',
-      '  </url>',
     );
+    for (const alt of getHreflangs(articlePath)) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="${alt.code}" href="${escapeXml(alt.href)}" />`);
+    }
+    lines.push('  </url>');
   }
   lines.push('</urlset>');
   return lines.join('\n') + '\n';

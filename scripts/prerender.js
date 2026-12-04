@@ -951,7 +951,48 @@ async function run() {
   fs.writeFileSync(path.resolve(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
   console.log(`🗺️ Generated sitemap.xml with ${sitemapUrls.length} canonical indexable URLs.`);
 
-  // E. Ensure robots.txt & 404.html are copied to dist
+  // E. Generate lightweight dist/blog-fallback.html (no hardcoded root canonical)
+  // Used by Firebase Hosting /blog/** rewrite for newly published Firestore posts between deploys
+  let blogFallbackHtml = baseTemplate;
+  blogFallbackHtml = blogFallbackHtml.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  blogFallbackHtml = blogFallbackHtml.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
+  blogFallbackHtml = blogFallbackHtml.replace(/<title>.*?<\/title>/i, () => '<title>DownMyVid Blog | AI, Creator Tools &amp; Tech Updates</title>');
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta name="description" content="Explore tutorials, news, and technical explainers on creator tools, social media video workflows, and AI digital media." />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta property="og:title" content="DownMyVid Blog | AI, Creator Tools &amp; Tech Updates" />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta property="og:description" content="Explore tutorials, news, and technical explainers on creator tools, social media video workflows, and AI digital media." />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta property="og:type" content="article" />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta name="twitter:title" content="DownMyVid Blog | AI, Creator Tools &amp; Tech Updates" />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    () => '<meta name="twitter:description" content="Explore tutorials, news, and technical explainers on creator tools, social media video workflows, and AI digital media." />'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<!--\s*Schema\.org WebApplication JSON-LD\s*-->\s*<script\s+type="application\/ld\+json"\s+id="downmyvid-jsonld">[\s\S]*?<\/script>/i,
+    () => '<!-- Schema.org BlogPosting JSON-LD populated dynamically -->\n    <script type="application/ld+json" id="downmyvid-jsonld"></script>'
+  );
+  blogFallbackHtml = blogFallbackHtml.replace(
+    /<script\s+type="application\/ld\+json"\s+id="downmyvid-jsonld">[\s\S]*?<\/script>/i,
+    () => '<script type="application/ld+json" id="downmyvid-jsonld"></script>'
+  );
+  fs.writeFileSync(path.resolve(DIST_DIR, 'blog-fallback.html'), blogFallbackHtml, 'utf8');
+  console.log('🛟 Generated dist/blog-fallback.html (no hardcoded root canonical).');
+
+  // F. Ensure robots.txt & 404.html are copied to dist
   fs.copyFileSync(path.resolve(PUBLIC_DIR, 'robots.txt'), path.resolve(DIST_DIR, 'robots.txt'));
   fs.copyFileSync(path.resolve(PUBLIC_DIR, '404.html'), path.resolve(DIST_DIR, '404.html'));
   console.log('📄 Copied robots.txt and 404.html to dist/');

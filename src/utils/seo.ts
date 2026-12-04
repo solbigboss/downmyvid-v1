@@ -123,15 +123,20 @@ export function updatePageSeo(params: {
   }
   descTag.setAttribute('content', description);
 
-  // Canonical
+  // Canonical & Open Graph
   const canonicalUrl = getCanonicalUrl(relativePath, lang);
   let canonicalLink = document.querySelector('link[rel="canonical"]');
-  if (!canonicalLink) {
-    canonicalLink = document.createElement('link');
-    canonicalLink.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalLink);
+  if (isNotFound) {
+    // Missing/404 pages must never point canonical to the homepage
+    if (canonicalLink) canonicalLink.remove();
+  } else {
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
   }
-  canonicalLink.setAttribute('href', canonicalUrl);
 
   // Open Graph
   const setMeta = (property: string, content: string) => {
@@ -146,7 +151,11 @@ export function updatePageSeo(params: {
 
   setMeta('og:title', title);
   setMeta('og:description', description);
-  setMeta('og:url', canonicalUrl);
+  if (isNotFound) {
+    document.querySelector('meta[property="og:url"]')?.remove();
+  } else {
+    setMeta('og:url', canonicalUrl);
+  }
   setMeta('og:image', ogImage);
   setMeta('og:type', blogPost ? 'article' : 'website');
   setMeta('og:site_name', 'DownMyVid');
@@ -167,36 +176,40 @@ export function updatePageSeo(params: {
   setTwitter('twitter:description', description);
   setTwitter('twitter:image', ogImage);
 
-  // Bidirectional hreflang links
-  const languages: { lang: Language; code: string }[] = [
-    { lang: 'en', code: 'en' },
-    { lang: 'fr', code: 'fr' },
-    { lang: 'es', code: 'es' },
-    { lang: 'ar', code: 'ar' },
-  ];
+  // Bidirectional hreflang links (omit on 404/noindex pages)
+  if (isNotFound) {
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  } else {
+    const languages: { lang: Language; code: string }[] = [
+      { lang: 'en', code: 'en' },
+      { lang: 'fr', code: 'fr' },
+      { lang: 'es', code: 'es' },
+      { lang: 'ar', code: 'ar' },
+    ];
 
-  languages.forEach(({ lang: l, code }) => {
-    const href = getCanonicalUrl(relativePath, l);
-    let link = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', code);
-      document.head.appendChild(link);
+    languages.forEach(({ lang: l, code }) => {
+      const href = getCanonicalUrl(relativePath, l);
+      let link = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', 'alternate');
+        link.setAttribute('hreflang', code);
+        document.head.appendChild(link);
+      }
+      link.setAttribute('href', href);
+    });
+
+    // x-default hreflang pointing to English canonical
+    const defaultHref = getCanonicalUrl(relativePath, 'en');
+    let xDefaultLink = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+    if (!xDefaultLink) {
+      xDefaultLink = document.createElement('link');
+      xDefaultLink.setAttribute('rel', 'alternate');
+      xDefaultLink.setAttribute('hreflang', 'x-default');
+      document.head.appendChild(xDefaultLink);
     }
-    link.setAttribute('href', href);
-  });
-
-  // x-default hreflang pointing to English canonical
-  const defaultHref = getCanonicalUrl(relativePath, 'en');
-  let xDefaultLink = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
-  if (!xDefaultLink) {
-    xDefaultLink = document.createElement('link');
-    xDefaultLink.setAttribute('rel', 'alternate');
-    xDefaultLink.setAttribute('hreflang', 'x-default');
-    document.head.appendChild(xDefaultLink);
+    xDefaultLink.setAttribute('href', defaultHref);
   }
-  xDefaultLink.setAttribute('href', defaultHref);
 
   // JSON-LD Structured Data
   let jsonLdScript = document.getElementById('downmyvid-jsonld') as HTMLScriptElement | null;
