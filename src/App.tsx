@@ -19,6 +19,10 @@ import { Footer } from './components/Footer';
 import { BlogView } from './components/BlogView';
 import { TermsView } from './components/TermsView';
 import { PrivacyView } from './components/PrivacyView';
+import { AboutView } from './components/AboutView';
+import { ContactView } from './components/ContactView';
+import { DisclaimerView } from './components/DisclaimerView';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 const BlogAdminView = lazy(() =>
   import('./components/BlogAdminView').then((m) => ({ default: m.BlogAdminView }))
@@ -62,6 +66,9 @@ export function parseRoute(pathname: string): { lang: Language; tab: ActiveTab; 
   if (cleanPath === '/guides') return { lang, tab: 'guides' };
   if (cleanPath === '/privacy' || cleanPath === '/privacy-policy') return { lang, tab: 'privacy' };
   if (cleanPath === '/terms' || cleanPath === '/terms-of-service') return { lang, tab: 'terms' };
+  if (cleanPath === '/about') return { lang, tab: 'about' };
+  if (cleanPath === '/contact') return { lang, tab: 'contact' };
+  if (cleanPath === '/disclaimer') return { lang, tab: 'disclaimer' };
   if (cleanPath === '/history') return { lang, tab: 'history' };
   if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) return { lang, tab: 'admin' };
   if (cleanPath === '/mp3') return { lang, tab: 'mp3' };
@@ -147,6 +154,7 @@ export default function App() {
 
   const history = localHistory;
   const [platformRoute, setPlatformRoute] = useState<{ url: string; nonce: number } | null>(null);
+  const [cookieConsentOpenNonce, setCookieConsentOpenNonce] = useState(0);
 
   // Navigate path helper
   const navigateToPath = useCallback((path: string, replace = false) => {
@@ -390,6 +398,38 @@ export default function App() {
               navigateToTab('home');
             }}
           />
+        ) : activeTab === 'about' ? (
+          <AboutView
+            currentLang={currentLang}
+            onBackToHome={() => {
+              resetExtractionState();
+              navigateToTab('home');
+            }}
+            onNavigateTab={(tab) => {
+              resetExtractionState();
+              navigateToTab(tab);
+            }}
+          />
+        ) : activeTab === 'contact' ? (
+          <ContactView
+            currentLang={currentLang}
+            onBackToHome={() => {
+              resetExtractionState();
+              navigateToTab('home');
+            }}
+          />
+        ) : activeTab === 'disclaimer' ? (
+          <DisclaimerView
+            currentLang={currentLang}
+            onBackToHome={() => {
+              resetExtractionState();
+              navigateToTab('home');
+            }}
+            onNavigateTab={(tab) => {
+              resetExtractionState();
+              navigateToTab(tab);
+            }}
+          />
         ) : activeTab === 'blog' ? (
           <BlogView
             slug={blogSlug}
@@ -487,6 +527,17 @@ export default function App() {
         onSelectTab={(tab) => {
           resetExtractionState();
           navigateToTab(tab);
+        }}
+        onOpenCookiePreferences={() => setCookieConsentOpenNonce((n) => n + 1)}
+      />
+
+      {/* Client-only Lightweight Cookie Consent Banner */}
+      <CookieConsentBanner
+        currentLang={currentLang}
+        forceOpenNonce={cookieConsentOpenNonce}
+        onOpenPrivacy={() => {
+          resetExtractionState();
+          navigateToTab('privacy');
         }}
       />
 

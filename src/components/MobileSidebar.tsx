@@ -109,7 +109,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
             <ViralXLogo size="md" />
             <div className="flex flex-col">
               <span className="text-lg font-black tracking-tight text-[#0f1419] dark:text-white">
-                Downmy<span className="text-[#1d9bf0]">vid</span>
+                DownMy<span className="text-[#1d9bf0]">Vid</span>
               </span>
               <span className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-medium">
                 {t.tagline}
@@ -132,7 +132,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
           <div>
             <div className="text-[11px] font-bold text-[#536471] dark:text-[#8b98a5] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <Sun className="w-3.5 h-3.5 text-[#ffad1f]" />
-              <span>{currentLang === 'ar' ? 'نمط المظهر (Theme)' : 'Appearance & Theme'}</span>
+              <span>{currentLang === 'ar' ? 'نمط المظهر' : currentLang === 'fr' ? 'Apparence & Thème' : currentLang === 'es' ? 'Apariencia y Tema' : 'Appearance & Theme'}</span>
             </div>
 
             {/* 3-Way Segmented Slider Control */}
@@ -185,7 +185,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
           <div>
             <div className="text-[11px] font-bold text-[#536471] dark:text-[#8b98a5] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <Download className="w-3.5 h-3.5 text-[#1d9bf0]" />
-              <span>{currentLang === 'ar' ? 'التنقل والأدوات' : 'Main Navigation'}</span>
+              <span>{currentLang === 'ar' ? 'التنقل والأدوات' : currentLang === 'fr' ? 'Navigation principale' : currentLang === 'es' ? 'Navegación principal' : 'Main Navigation'}</span>
             </div>
 
             <nav className="space-y-1">
@@ -203,9 +203,9 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <div>{currentLang === 'ar' ? 'الفيديو' : 'X / Twitter video'}</div>
+                    <div>{t.navHome}</div>
                     <div className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-normal">
-                      {currentLang === 'ar' ? 'تنزيل مقاطع الفيديو العامة' : 'Public video links'}
+                      {currentLang === 'ar' ? 'تنزيل مقاطع الفيديو العامة' : currentLang === 'fr' ? 'Liens vidéo publics' : currentLang === 'es' ? 'Enlaces de video públicos' : 'Public video links'}
                     </div>
                   </div>
                 </div>
@@ -245,7 +245,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
                   <div>
                     <div>{t.navHistory}</div>
                     <div className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-normal">
-                      {currentLang === 'ar' ? 'سجل التنزيلات المحلية' : 'Saved Media History'}
+                      {currentLang === 'ar' ? 'سجل التنزيلات المحلية' : currentLang === 'fr' ? 'Historique local' : currentLang === 'es' ? 'Historial guardado' : 'Saved Media History'}
                     </div>
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
                   <div>
                     <div>{t.navHowToUse}</div>
                     <div className="text-[10px] text-[#536471] dark:text-[#8b98a5] font-normal">
-                      {currentLang === 'ar' ? 'دليل وشروحات التنزيل' : 'Tutorials & Tips'}
+                      {currentLang === 'ar' ? 'دليل وشروحات التنزيل' : currentLang === 'fr' ? 'Tutoriels et astuces' : currentLang === 'es' ? 'Tutoriales y consejos' : 'Tutorials & Tips'}
                     </div>
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
           <div>
             <div className="text-[11px] font-bold text-[#536471] dark:text-[#8b98a5] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <Film className="w-3.5 h-3.5 text-[#1d9bf0]" />
-              <span>{currentLang === 'ar' ? 'منصات التحميل' : 'Downloader Tools'}</span>
+              <span>{currentLang === 'ar' ? 'منصات التحميل' : currentLang === 'fr' ? 'Outils de téléchargement' : currentLang === 'es' ? 'Herramientas de descarga' : 'Downloader Tools'}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
@@ -404,10 +404,10 @@ export const MobileSidebar: React.FC<MobileSidebarProps> = ({
         <div className="p-4 border-t border-[#eff3f4] dark:border-[#2f3336] bg-[#f7f9f9]/70 dark:bg-[#1e2732]/60 text-center">
           <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#00ba7c] mb-1">
             <ShieldCheck className="w-4 h-4" />
-            <span>100% Free · SSL Secured</span>
+            <span>{currentLang === 'ar' ? 'مجاني 100% · محمي بـ SSL' : currentLang === 'fr' ? '100 % Gratuit · Sécurisé SSL' : currentLang === 'es' ? '100 % Gratis · Seguro SSL' : '100% Free · SSL Secured'}</span>
           </div>
           <p className="text-[10px] text-[#536471] dark:text-[#8b98a5]">
-            Fast CDN Tunneling · No Registration Required
+            {currentLang === 'ar' ? 'تحميل سريع عبر CDN · لا يتطلب التسجيل' : currentLang === 'fr' ? 'Transfert CDN rapide · Sans inscription' : currentLang === 'es' ? 'Transferencia CDN rápida · Sin registro' : 'Fast CDN Tunneling · No Registration Required'}
           </p>
         </div>
       </aside>

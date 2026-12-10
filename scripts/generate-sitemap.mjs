@@ -55,8 +55,11 @@ const STATIC_PAGES = [
   { path: '/threads-video-downloader', lastmod: '2026-11-21', changefreq: 'monthly', priority: '0.9' },
   { path: '/guides', lastmod: '2026-11-18', changefreq: 'monthly', priority: '0.7' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: null }, // newest article
+  { path: '/about', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
+  { path: '/contact', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
+  { path: '/disclaimer', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
   { path: '/terms', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.5' },
-  { path: '/privacy', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.5' },
+  { path: '/privacy', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.5' },
 ];
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;

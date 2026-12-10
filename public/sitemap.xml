@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://downmyvid.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/" />
@@ -13,9 +13,9 @@
   </url>
   <url>
     <loc>https://downmyvid.com/guides</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/guides" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/guides" />
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/guides" />
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/blog</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog" />
@@ -34,10 +34,43 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog" />
   </url>
   <url>
+    <loc>https://downmyvid.com/about</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/about" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/contact" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/disclaimer</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/disclaimer" />
+  </url>
+  <url>
     <loc>https://downmyvid.com/privacy</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/privacy" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/privacy" />
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/privacy" />
@@ -46,9 +79,9 @@
   </url>
   <url>
     <loc>https://downmyvid.com/terms</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/terms" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/terms" />
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/terms" />
@@ -57,7 +90,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/x-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/x-video-downloader" />
@@ -68,7 +101,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/tiktok-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/tiktok-video-downloader" />
@@ -79,7 +112,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/instagram-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/instagram-video-downloader" />
@@ -90,7 +123,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/facebook-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/facebook-video-downloader" />
@@ -101,7 +134,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/youtube-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/youtube-video-downloader" />
@@ -112,7 +145,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/threads-video-downloader</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/threads-video-downloader" />
@@ -120,6 +153,215 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/threads-video-downloader" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/threads-video-downloader" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/threads-video-downloader" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/download-x-videos-hd-quality</loc>
+    <lastmod>2026-12-08T13:41:28.869Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/download-x-videos-hd-quality" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/download-x-videos-hd-quality" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/download-x-videos-hd-quality" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/download-x-videos-hd-quality" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/download-x-videos-hd-quality" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/turn-youtube-video-into-shorts-reels</loc>
+    <lastmod>2026-12-08T13:39:38.395Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/turn-youtube-video-into-shorts-reels" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/turn-youtube-video-into-shorts-reels" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/turn-youtube-video-into-shorts-reels" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/turn-youtube-video-into-shorts-reels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/turn-youtube-video-into-shorts-reels" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/ananta-overview-trailer-grand-theft-anime</loc>
+    <lastmod>2026-12-08T11:27:28.722Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/ananta-overview-trailer-grand-theft-anime" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/ananta-overview-trailer-grand-theft-anime" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/ananta-overview-trailer-grand-theft-anime" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/ananta-overview-trailer-grand-theft-anime" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/ananta-overview-trailer-grand-theft-anime" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/alibaba-happywan-45-second-ai-video</loc>
+    <lastmod>2026-12-08T08:33:27.225Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/alibaba-happywan-45-second-ai-video" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/alibaba-happywan-45-second-ai-video" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/alibaba-happywan-45-second-ai-video" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/alibaba-happywan-45-second-ai-video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/alibaba-happywan-45-second-ai-video" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/meta-tells-court-wont-delete-hindu-congress-account</loc>
+    <lastmod>2026-12-07T20:58:22.132Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/meta-tells-court-wont-delete-hindu-congress-account" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/meta-tells-court-wont-delete-hindu-congress-account" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/meta-tells-court-wont-delete-hindu-congress-account" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/meta-tells-court-wont-delete-hindu-congress-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/meta-tells-court-wont-delete-hindu-congress-account" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/threads-ipad-app-cashtags-live-market-talk</loc>
+    <lastmod>2026-12-07T17:36:16.021Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/threads-ipad-app-cashtags-live-market-talk" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/threads-ipad-app-cashtags-live-market-talk" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/threads-ipad-app-cashtags-live-market-talk" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/threads-ipad-app-cashtags-live-market-talk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/threads-ipad-app-cashtags-live-market-talk" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/tiktok-creator-rewards-median-pay-per-1000-views</loc>
+    <lastmod>2026-12-07T14:43:25.558Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/tiktok-creator-rewards-median-pay-per-1000-views" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/tiktok-creator-rewards-median-pay-per-1000-views" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/tiktok-creator-rewards-median-pay-per-1000-views" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/tiktok-creator-rewards-median-pay-per-1000-views" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/tiktok-creator-rewards-median-pay-per-1000-views" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/game-awards-hype-trailer-veronica-lineup</loc>
+    <lastmod>2026-12-07T11:39:57.972Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/game-awards-hype-trailer-veronica-lineup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/game-awards-hype-trailer-veronica-lineup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/game-awards-hype-trailer-veronica-lineup" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/game-awards-hype-trailer-veronica-lineup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/game-awards-hype-trailer-veronica-lineup" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/india-platforms-explain-takedown-notices</loc>
+    <lastmod>2026-12-06T21:00:10.213Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/india-platforms-explain-takedown-notices" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/india-platforms-explain-takedown-notices" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/india-platforms-explain-takedown-notices" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/india-platforms-explain-takedown-notices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/india-platforms-explain-takedown-notices" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/threads-communities-open-to-anyone</loc>
+    <lastmod>2026-12-06T17:46:21.717Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/threads-communities-open-to-anyone" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/threads-communities-open-to-anyone" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/threads-communities-open-to-anyone" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/threads-communities-open-to-anyone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/threads-communities-open-to-anyone" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/x-meta-200-dollar-video-creator-bonus</loc>
+    <lastmod>2026-12-06T14:25:12.413Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/x-meta-200-dollar-video-creator-bonus" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/x-meta-200-dollar-video-creator-bonus" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/x-meta-200-dollar-video-creator-bonus" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/x-meta-200-dollar-video-creator-bonus" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/x-meta-200-dollar-video-creator-bonus" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/kurzgesagt-calls-out-ai-company-cloning-style</loc>
+    <lastmod>2026-12-06T11:42:19.973Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/kurzgesagt-calls-out-ai-company-cloning-style" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/kurzgesagt-calls-out-ai-company-cloning-style" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/kurzgesagt-calls-out-ai-company-cloning-style" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/kurzgesagt-calls-out-ai-company-cloning-style" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/kurzgesagt-calls-out-ai-company-cloning-style" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/fortnite-out-of-time-19-million-player-record</loc>
+    <lastmod>2026-12-06T11:38:14.433Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/fortnite-out-of-time-19-million-player-record" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/fortnite-out-of-time-19-million-player-record" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/fortnite-out-of-time-19-million-player-record" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/fortnite-out-of-time-19-million-player-record" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/fortnite-out-of-time-19-million-player-record" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/bombay-high-court-bars-meta-instagram-account</loc>
+    <lastmod>2026-12-05T20:54:35.013Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/bombay-high-court-bars-meta-instagram-account" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/bombay-high-court-bars-meta-instagram-account" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/bombay-high-court-bars-meta-instagram-account" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/bombay-high-court-bars-meta-instagram-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/bombay-high-court-bars-meta-instagram-account" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/youtube-podcast-clips-to-shorts</loc>
+    <lastmod>2026-12-05T17:44:37.569Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/youtube-podcast-clips-to-shorts" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/youtube-podcast-clips-to-shorts" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/youtube-podcast-clips-to-shorts" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/youtube-podcast-clips-to-shorts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/youtube-podcast-clips-to-shorts" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/creator-content-undervalued-50-billion-comscore</loc>
+    <lastmod>2026-12-05T15:06:28.945Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/creator-content-undervalued-50-billion-comscore" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/creator-content-undervalued-50-billion-comscore" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/creator-content-undervalued-50-billion-comscore" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/creator-content-undervalued-50-billion-comscore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/creator-content-undervalued-50-billion-comscore" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/marvels-iron-man-trailer-chicago-flight-villains</loc>
+    <lastmod>2026-12-05T11:18:56.425Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/marvels-iron-man-trailer-chicago-flight-villains" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/marvels-iron-man-trailer-chicago-flight-villains" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/marvels-iron-man-trailer-chicago-flight-villains" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/marvels-iron-man-trailer-chicago-flight-villains" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/marvels-iron-man-trailer-chicago-flight-villains" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/youtube-cuts-fully-ai-music-subscription-royalties</loc>
+    <lastmod>2026-12-05T08:39:05.113Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/youtube-cuts-fully-ai-music-subscription-royalties" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/youtube-cuts-fully-ai-music-subscription-royalties" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/youtube-cuts-fully-ai-music-subscription-royalties" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/youtube-cuts-fully-ai-music-subscription-royalties" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/youtube-cuts-fully-ai-music-subscription-royalties" />
+  </url>
+  <url>
+    <loc>https://downmyvid.com/blog/capcut-chatgpt-plugin-video-editing</loc>
+    <lastmod>2026-12-04T17:38:53.153Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/capcut-chatgpt-plugin-video-editing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/capcut-chatgpt-plugin-video-editing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/capcut-chatgpt-plugin-video-editing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/capcut-chatgpt-plugin-video-editing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/capcut-chatgpt-plugin-video-editing" />
   </url>
   <url>
     <loc>https://downmyvid.com/blog/facebook-5000-reels-series-bonus</loc>
@@ -453,7 +695,7 @@
   </url>
   <url>
     <loc>https://downmyvid.com/blog/tiktok-likeness-detection-rolls-out-globally</loc>
-    <lastmod>2026-11-27T17:21:53.446Z</lastmod>
+    <lastmod>2026-12-08T13:11:39.308Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/tiktok-likeness-detection-rolls-out-globally" />
@@ -551,39 +793,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/instagram-content-protection-catches-reel-thieves" />
   </url>
   <url>
-    <loc>https://downmyvid.com/blog/take-two-kills-gta-6-pc-port-project-leonida</loc>
-    <lastmod>2026-11-27T18:58:45.449Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/take-two-kills-gta-6-pc-port-project-leonida" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/take-two-kills-gta-6-pc-port-project-leonida" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/take-two-kills-gta-6-pc-port-project-leonida" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/take-two-kills-gta-6-pc-port-project-leonida" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/take-two-kills-gta-6-pc-port-project-leonida" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/gpt-6-designed-proteins-that-worked-in-the-lab</loc>
-    <lastmod>2026-11-27T19:11:00.264Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gpt-6-designed-proteins-that-worked-in-the-lab" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gpt-6-designed-proteins-that-worked-in-the-lab" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gpt-6-designed-proteins-that-worked-in-the-lab" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gpt-6-designed-proteins-that-worked-in-the-lab" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gpt-6-designed-proteins-that-worked-in-the-lab" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/avengers-doomsday-final-trailer-fans-lost-it</loc>
-    <lastmod>2026-11-24T21:11:06.867Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/avengers-doomsday-final-trailer-fans-lost-it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/avengers-doomsday-final-trailer-fans-lost-it" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/avengers-doomsday-final-trailer-fans-lost-it" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/avengers-doomsday-final-trailer-fans-lost-it" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/avengers-doomsday-final-trailer-fans-lost-it" />
-  </url>
-  <url>
     <loc>https://downmyvid.com/blog/instagram-edits-hits-ipad-bigger-canvas</loc>
     <lastmod>2026-11-27T18:42:44.309Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -593,39 +802,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/instagram-edits-hits-ipad-bigger-canvas" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/instagram-edits-hits-ipad-bigger-canvas" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/instagram-edits-hits-ipad-bigger-canvas" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/gta-6-hits-39-million-ps5-players-in-four-days</loc>
-    <lastmod>2026-11-24T11:19:20.700Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gta-6-hits-39-million-ps5-players-in-four-days" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gta-6-hits-39-million-ps5-players-in-four-days" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gta-6-hits-39-million-ps5-players-in-four-days" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gta-6-hits-39-million-ps5-players-in-four-days" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gta-6-hits-39-million-ps5-players-in-four-days" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/nvidia-reinstates-jensen-huang-ceo</loc>
-    <lastmod>2026-11-27T19:51:13.831Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/nvidia-reinstates-jensen-huang-ceo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/nvidia-reinstates-jensen-huang-ceo" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/nvidia-reinstates-jensen-huang-ceo" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/nvidia-reinstates-jensen-huang-ceo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/nvidia-reinstates-jensen-huang-ceo" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/doomscrolling-global-health-threat-experts-warn</loc>
-    <lastmod>2026-11-27T19:43:39.595Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/doomscrolling-global-health-threat-experts-warn" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/doomscrolling-global-health-threat-experts-warn" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/doomscrolling-global-health-threat-experts-warn" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/doomscrolling-global-health-threat-experts-warn" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/doomscrolling-global-health-threat-experts-warn" />
   </url>
   <url>
     <loc>https://downmyvid.com/blog/instagram-stories-can-finally-be-edited-after-posting</loc>
@@ -639,28 +815,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/instagram-stories-can-finally-be-edited-after-posting" />
   </url>
   <url>
-    <loc>https://downmyvid.com/blog/gta-6-first-post-launch-update-is-live-no-patch-notes</loc>
-    <lastmod>2026-11-27T18:56:03.141Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gta-6-first-post-launch-update-is-live-no-patch-notes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gta-6-first-post-launch-update-is-live-no-patch-notes" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gta-6-first-post-launch-update-is-live-no-patch-notes" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gta-6-first-post-launch-update-is-live-no-patch-notes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gta-6-first-post-launch-update-is-live-no-patch-notes" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/ai-agents-found-zero-day-11-minutes</loc>
-    <lastmod>2026-11-27T19:16:16.058Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/ai-agents-found-zero-day-11-minutes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/ai-agents-found-zero-day-11-minutes" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/ai-agents-found-zero-day-11-minutes" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/ai-agents-found-zero-day-11-minutes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/ai-agents-found-zero-day-11-minutes" />
-  </url>
-  <url>
     <loc>https://downmyvid.com/blog/etsy-sellers-quit-over-ai-training-terms</loc>
     <lastmod>2026-11-27T19:29:46.656Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -670,28 +824,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/etsy-sellers-quit-over-ai-training-terms" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/etsy-sellers-quit-over-ai-training-terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/etsy-sellers-quit-over-ai-training-terms" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/gta-6-launch-emptied-schools-and-offices-worldwide</loc>
-    <lastmod>2026-11-27T18:50:51.457Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gta-6-launch-emptied-schools-and-offices-worldwide" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gta-6-launch-emptied-schools-and-offices-worldwide" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gta-6-launch-emptied-schools-and-offices-worldwide" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gta-6-launch-emptied-schools-and-offices-worldwide" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gta-6-launch-emptied-schools-and-offices-worldwide" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/riemann-hypothesis-proof-claude-1m-math-problem</loc>
-    <lastmod>2026-11-27T19:13:36.894Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/riemann-hypothesis-proof-claude-1m-math-problem" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/riemann-hypothesis-proof-claude-1m-math-problem" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/riemann-hypothesis-proof-claude-1m-math-problem" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/riemann-hypothesis-proof-claude-1m-math-problem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/riemann-hypothesis-proof-claude-1m-math-problem" />
   </url>
   <url>
     <loc>https://downmyvid.com/blog/protesters-storm-meta-offices-in-india-over-instagram-bans</loc>
@@ -714,38 +846,5 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/x-clipping-pays-creators-and-clippers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/x-clipping-pays-creators-and-clippers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/x-clipping-pays-creators-and-clippers" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/signal-blocks-ai-agents-reading-chats</loc>
-    <lastmod>2026-11-23T17:14:26.939Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/signal-blocks-ai-agents-reading-chats" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/signal-blocks-ai-agents-reading-chats" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/signal-blocks-ai-agents-reading-chats" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/signal-blocks-ai-agents-reading-chats" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/signal-blocks-ai-agents-reading-chats" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/gta-6-3-79-billion-first-day-sales-record</loc>
-    <lastmod>2026-11-27T18:48:14.838Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gta-6-3-79-billion-first-day-sales-record" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gta-6-3-79-billion-first-day-sales-record" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gta-6-3-79-billion-first-day-sales-record" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gta-6-3-79-billion-first-day-sales-record" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gta-6-3-79-billion-first-day-sales-record" />
-  </url>
-  <url>
-    <loc>https://downmyvid.com/blog/gta-6-release-date-hype-reactions</loc>
-    <lastmod>2026-12-01T18:49:50.399Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://downmyvid.com/blog/gta-6-release-date-hype-reactions" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://downmyvid.com/fr/blog/gta-6-release-date-hype-reactions" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://downmyvid.com/es/blog/gta-6-release-date-hype-reactions" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://downmyvid.com/ar/blog/gta-6-release-date-hype-reactions" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://downmyvid.com/blog/gta-6-release-date-hype-reactions" />
   </url>
 </urlset>

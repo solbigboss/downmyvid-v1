@@ -62,6 +62,16 @@ export interface TranslationDictionary {
   languages: string;
   privacy: string;
   terms: string;
+  about: string;
+  contact: string;
+  disclaimerDmca: string;
+  cookiePreferences: string;
+  allRightsReserved: string;
+  guidesTutorials: string;
+  cookieBannerTitle: string;
+  cookieBannerDesc: string;
+  cookieAcceptAll: string;
+  cookieEssentialOnly: string;
   dataSaver: string;
   bestQuality: string;
   speed: string;
@@ -137,6 +147,16 @@ export const translations: Record<Language, TranslationDictionary> = {
     languages: 'Languages & Regional Sites',
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
+    about: 'About Us',
+    contact: 'Contact Us',
+    disclaimerDmca: 'Disclaimer & DMCA',
+    cookiePreferences: 'Cookie Preferences',
+    allRightsReserved: 'All rights reserved.',
+    guidesTutorials: 'How to Use & Tutorials',
+    cookieBannerTitle: 'Privacy & Cookie Preferences',
+    cookieBannerDesc: 'We use essential local storage (theme, language, and saved download history) plus optional analytics and advertising cookies.',
+    cookieAcceptAll: 'Accept All',
+    cookieEssentialOnly: 'Essential Only',
     dataSaver: 'Data Saver',
     bestQuality: 'Best Quality',
     speed: 'Download Speed',
@@ -210,6 +230,16 @@ export const translations: Record<Language, TranslationDictionary> = {
     languages: 'Langues régionales',
     privacy: 'Politique de confidentialité',
     terms: 'Conditions d’utilisation',
+    about: 'À propos',
+    contact: 'Nous contacter',
+    disclaimerDmca: 'Avertissement & DMCA',
+    cookiePreferences: 'Préférences de cookies',
+    allRightsReserved: 'Tous droits réservés.',
+    guidesTutorials: 'Guide d’utilisation & Tutoriels',
+    cookieBannerTitle: 'Confidentialité et cookies',
+    cookieBannerDesc: 'Nous utilisons le stockage local essentiel (thème, langue et historique local) ainsi que des cookies optionnels de mesure d’audience et de publicité.',
+    cookieAcceptAll: 'Tout accepter',
+    cookieEssentialOnly: 'Essentiels uniquement',
     dataSaver: 'Économiseur de données',
     bestQuality: 'Meilleure qualité',
     speed: 'Vitesse de transfert',
@@ -283,6 +313,16 @@ export const translations: Record<Language, TranslationDictionary> = {
     languages: 'Idiomas disponibles',
     privacy: 'Política de privacidad',
     terms: 'Términos de servicio',
+    about: 'Sobre nosotros',
+    contact: 'Contáctanos',
+    disclaimerDmca: 'Descargo y DMCA',
+    cookiePreferences: 'Preferencias de cookies',
+    allRightsReserved: 'Todos los derechos reservados.',
+    guidesTutorials: 'Guía de uso y tutoriales',
+    cookieBannerTitle: 'Privacidad y preferencias de cookies',
+    cookieBannerDesc: 'Usamos almacenamiento local esencial (tema, idioma e historial guardado) además de cookies opcionales de análisis y publicidad.',
+    cookieAcceptAll: 'Aceptar todas',
+    cookieEssentialOnly: 'Solo esenciales',
     dataSaver: 'Ahorro de datos',
     bestQuality: 'Mejor calidad',
     speed: 'Velocidad de descarga',
@@ -356,6 +396,16 @@ export const translations: Record<Language, TranslationDictionary> = {
     languages: 'المواقع الإقليمية واللغات',
     privacy: 'سياسة الخصوصية',
     terms: 'شروط الخدمة',
+    about: 'معلومات عنا',
+    contact: 'اتصل بنا',
+    disclaimerDmca: 'إخلاء المسؤولية و DMCA',
+    cookiePreferences: 'تفضيلات ملفات تعريف الارتباط',
+    allRightsReserved: 'جميع الحقوق محفوظة.',
+    guidesTutorials: 'دليل الاستخدام والشروحات',
+    cookieBannerTitle: 'تفضيلات الخصوصية وملفات تعريف الارتباط',
+    cookieBannerDesc: 'نستخدم التخزين المحلي الأساسي (المظهر، اللغة، وسجل التنزيلات) بالإضافة إلى ملفات تعريف ارتباط اختيارية للتحليلات والإعلانات.',
+    cookieAcceptAll: 'قبول الكل',
+    cookieEssentialOnly: 'الأساسية فقط',
     dataSaver: 'توفير البيانات',
     bestQuality: 'أعلى جودة',
     speed: 'سرعة النقل',

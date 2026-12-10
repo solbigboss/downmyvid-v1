@@ -44,6 +44,9 @@ export const getLocalizedPath = (tab: ActiveTab, lang: Language): string => {
   else if (tab === 'guides') basePath = '/guides';
   else if (tab === 'privacy') basePath = '/privacy';
   else if (tab === 'terms') basePath = '/terms';
+  else if (tab === 'about') basePath = '/about';
+  else if (tab === 'contact') basePath = '/contact';
+  else if (tab === 'disclaimer') basePath = '/disclaimer';
   else if (tab === 'admin') basePath = '/admin';
   else if (tab === 'history') basePath = '/history';
   else basePath = '/';

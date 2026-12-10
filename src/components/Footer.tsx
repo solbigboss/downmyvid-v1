@@ -6,25 +6,81 @@ import { ViralXLogo } from './ViralXLogo';
 import { FlagIcon } from './FlagIcon';
 import { getLocalizedPath, LANGUAGES } from './Navbar';
 
-interface FooterProps {
+const PLATFORM_FOOTER_LINKS: { tab: ActiveTab; label: Record<Language, string>; dotColor: string }[] = [
+  {
+    tab: 'x',
+    label: {
+      en: 'X / Twitter Video Downloader',
+      fr: 'Téléchargeur Vidéo X / Twitter',
+      es: 'Descargador de Videos de X / Twitter',
+      ar: 'تحميل فيديو X (تويتر)',
+    },
+    dotColor: '#000000',
+  },
+  {
+    tab: 'tiktok',
+    label: {
+      en: 'TikTok Video Downloader',
+      fr: 'Téléchargeur Vidéo TikTok',
+      es: 'Descargador de Videos de TikTok',
+      ar: 'تحميل فيديو تيك توك',
+    },
+    dotColor: '#00F2FE',
+  },
+  {
+    tab: 'youtube',
+    label: {
+      en: 'YouTube Video Downloader',
+      fr: 'Téléchargeur Vidéo YouTube',
+      es: 'Descargador de Videos de YouTube',
+      ar: 'تحميل فيديو يوتيوب',
+    },
+    dotColor: '#FF0000',
+  },
+  {
+    tab: 'instagram',
+    label: {
+      en: 'Instagram Video Downloader',
+      fr: 'Téléchargeur Vidéo Instagram',
+      es: 'Descargador de Videos de Instagram',
+      ar: 'تحميل فيديو إنستغرام',
+    },
+    dotColor: '#E1306C',
+  },
+  {
+    tab: 'facebook',
+    label: {
+      en: 'Facebook Video Downloader',
+      fr: 'Téléchargeur Vidéo Facebook',
+      es: 'Descargador de Videos de Facebook',
+      ar: 'تحميل فيديو فيسبوك',
+    },
+    dotColor: '#1877F2',
+  },
+  {
+    tab: 'threads',
+    label: {
+      en: 'Threads Video Downloader',
+      fr: 'Téléchargeur Vidéo Threads',
+      es: 'Descargador de Videos de Threads',
+      ar: 'تحميل فيديو ثريدز',
+    },
+    dotColor: '#A855F7',
+  },
+];
+
+interface FooterPropsWithCookies {
   currentLang: Language;
   onLanguageChange: (lang: Language) => void;
   onSelectTab: (tab: ActiveTab) => void;
+  onOpenCookiePreferences: () => void;
 }
 
-const PLATFORM_FOOTER_LINKS: { tab: ActiveTab; label: string; dotColor: string }[] = [
-  { tab: 'x', label: 'X / Twitter Video Downloader', dotColor: '#000000' },
-  { tab: 'tiktok', label: 'TikTok Video Downloader', dotColor: '#00F2FE' },
-  { tab: 'youtube', label: 'YouTube Video Downloader', dotColor: '#FF0000' },
-  { tab: 'instagram', label: 'Instagram Video Downloader', dotColor: '#E1306C' },
-  { tab: 'facebook', label: 'Facebook Video Downloader', dotColor: '#1877F2' },
-  { tab: 'threads', label: 'Threads Video Downloader', dotColor: '#A855F7' },
-];
-
-export const Footer: React.FC<FooterProps> = ({
+export const Footer: React.FC<FooterPropsWithCookies> = ({
   currentLang,
   onLanguageChange,
   onSelectTab,
+  onOpenCookiePreferences,
 }) => {
   const t = translations[currentLang];
 
@@ -66,14 +122,14 @@ export const Footer: React.FC<FooterProps> = ({
 
             <div className="flex items-center gap-2 text-xs font-semibold text-[#00ba7c]">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>SSL Encrypted • High Speed CDN</span>
+              <span>{t.footerSsl}</span>
             </div>
           </div>
 
           {/* Middle Column: Other Downloader Tools */}
           <div className="md:col-span-4">
             <h4 className="text-xs font-bold text-[#0f1419] dark:text-white uppercase tracking-wider mb-3.5">
-              {t.otherTools || 'OTHER DOWNLOADER TOOLS'}
+              {t.otherTools}
             </h4>
             <ul className="space-y-2.5 text-xs">
               {PLATFORM_FOOTER_LINKS.map((item) => (
@@ -87,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({
                       className="w-2 h-2 rounded-full shrink-0 group-hover:scale-125 transition-transform"
                       style={{ backgroundColor: item.dotColor }}
                     />
-                    <span className="font-medium group-hover:underline">{item.label}</span>
+                    <span className="font-medium group-hover:underline">{item.label[currentLang]}</span>
                   </a>
                 </li>
               ))}
@@ -130,34 +186,66 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={(e) => handleLinkClick(e, 'guides')}
                 className="text-xs text-[#536471] dark:text-[#8b98a5] hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors font-medium"
               >
-                {t.navHowToUse} & Tutorials
+                {t.guidesTutorials}
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="pt-6 border-t border-[#eff3f4] dark:border-[#2f3336] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#536471] dark:text-[#8b98a5]">
+        {/* Bottom copyright and legal/trust navigation line */}
+        <div className="pt-6 border-t border-[#eff3f4] dark:border-[#2f3336] flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-[#536471] dark:text-[#8b98a5]">
           <div>
-            © {new Date().getFullYear()} DownMyVid. All rights reserved.
+            © {new Date().getFullYear()} DownMyVid. {t.allRightsReserved}
           </div>
-          <div className="flex items-center gap-4">
+          <nav aria-label="Footer Legal & Trust Links" className="flex flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-2">
+            <a
+              href={getLocalizedPath('about', currentLang)}
+              onClick={(e) => handleLinkClick(e, 'about')}
+              className="hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors cursor-pointer"
+            >
+              {t.about}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={getLocalizedPath('contact', currentLang)}
+              onClick={(e) => handleLinkClick(e, 'contact')}
+              className="hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors cursor-pointer"
+            >
+              {t.contact}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={getLocalizedPath('disclaimer', currentLang)}
+              onClick={(e) => handleLinkClick(e, 'disclaimer')}
+              className="hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors cursor-pointer"
+            >
+              {t.disclaimerDmca}
+            </a>
+            <span aria-hidden="true">·</span>
             <a
               href={getLocalizedPath('terms', currentLang)}
               onClick={(e) => handleLinkClick(e, 'terms')}
-              className="hover:text-[#0f1419] dark:hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors cursor-pointer"
             >
               {t.terms}
             </a>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <a
               href={getLocalizedPath('privacy', currentLang)}
               onClick={(e) => handleLinkClick(e, 'privacy')}
-              className="hover:text-[#0f1419] dark:hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#0f1419] dark:hover:text-white hover:underline transition-colors cursor-pointer"
             >
               {t.privacy}
             </a>
-          </div>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={onOpenCookiePreferences}
+              className="hover:text-[#1d9bf0] dark:hover:text-[#1d9bf0] hover:underline transition-colors cursor-pointer font-medium"
+            >
+              {t.cookiePreferences}
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

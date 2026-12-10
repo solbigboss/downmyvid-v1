@@ -31,7 +31,13 @@ export const RecentDownloads: React.FC<RecentDownloadsProps> = ({
           onClick={() => onSelectUrl('')}
           className="touch-target px-6 py-2.5 bg-[#0f1419] dark:bg-[#1d9bf0] hover:bg-[#272c30] dark:hover:bg-[#1a8cd8] text-white text-xs font-bold rounded-xl transition-all shadow-sm"
         >
-          {currentLang === 'ar' ? 'الذهاب إلى المحمل' : 'Go to Downloader'}
+          {currentLang === 'ar'
+            ? 'الذهاب إلى المحمل'
+            : currentLang === 'fr'
+            ? 'Aller au téléchargeur'
+            : currentLang === 'es'
+            ? 'Ir al descargador'
+            : 'Go to Downloader'}
         </button>
       </div>
     );

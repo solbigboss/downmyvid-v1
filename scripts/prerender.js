@@ -303,6 +303,8 @@ const PLATFORMS = [
 const STATIC_ROUTES = [
   {
     path: '',
+    priority: '1.0',
+    changefreq: 'daily',
     title: {
       en: 'DownMyVid — Free Social Media Video Downloader (HD MP4)',
       fr: 'DownMyVid — Téléchargeur de Vidéos Réseaux Sociaux Gratuit (HD MP4)',
@@ -324,6 +326,8 @@ const STATIC_ROUTES = [
   },
   {
     path: 'guides',
+    priority: '0.7',
+    changefreq: 'monthly',
     title: {
       en: 'How to Download Social Media Videos on iPhone, Android & PC | DownMyVid',
       fr: 'Comment télécharger des vidéos sur iPhone, Android et PC | DownMyVid',
@@ -345,6 +349,8 @@ const STATIC_ROUTES = [
   },
   {
     path: 'blog',
+    priority: '0.8',
+    changefreq: 'weekly',
     title: {
       en: 'DownMyVid Blog | AI, Creator Tools & Tech Updates',
       fr: 'Blog DownMyVid | IA, Outils Créateurs & Actualités Tech',
@@ -365,7 +371,78 @@ const STATIC_ROUTES = [
     },
   },
   {
+    path: 'about',
+    priority: '0.6',
+    changefreq: 'monthly',
+    title: {
+      en: 'About DownMyVid | Privacy-First Social Video Utility & Editorial Team',
+      fr: 'À propos de DownMyVid | Utilitaire vidéo & équipe éditoriale',
+      es: 'Sobre DownMyVid | Utilidad de video y equipo editorial',
+      ar: 'حول DownMyVid | أداة تحميل الفيديو ومعاييرنا التحريرية',
+    },
+    desc: {
+      en: 'Learn what DownMyVid does, our editorial standards, independent status, and direct transparency links.',
+      fr: 'Découvrez la mission de DownMyVid, nos standards éditoriaux, notre indépendance et nos pages légales.',
+      es: 'Conoce qué hace DownMyVid, nuestros estándares editoriales, independencia y enlaces de transparencia.',
+      ar: 'تعرّف على رسالة DownMyVid ومعايير النشر التحريرية واستقلالية الخدمة وروابط الشفافية.',
+    },
+    h1: {
+      en: 'About DownMyVid',
+      fr: 'À propos de DownMyVid',
+      es: 'Sobre DownMyVid',
+      ar: 'حول DownMyVid',
+    },
+  },
+  {
+    path: 'contact',
+    priority: '0.6',
+    changefreq: 'monthly',
+    title: {
+      en: 'Contact DownMyVid | Support, Privacy & DMCA Inquiries',
+      fr: 'Contacter DownMyVid | Support, Confidentialité & DMCA',
+      es: 'Contactar a DownMyVid | Soporte, Privacidad y DMCA',
+      ar: 'اتصل بفريق DownMyVid | الدعم العام والخصوصية و DMCA',
+    },
+    desc: {
+      en: 'Reach DownMyVid Support (support@downmyvid.com) or Privacy & DMCA Compliance (privacy@downmyvid.com). Response within 24–48 business hours.',
+      fr: 'Contactez le support DownMyVid (support@downmyvid.com) ou le service confidentialité/DMCA (privacy@downmyvid.com).',
+      es: 'Escríbenos a support@downmyvid.com o privacy@downmyvid.com para soporte, privacidad o avisos DMCA.',
+      ar: 'تواصل معنا عبر support@downmyvid.com أو privacy@downmyvid.com لاستفسارات الدعم والخصوصية وحقوق النشر.',
+    },
+    h1: {
+      en: 'Contact DownMyVid',
+      fr: 'Contacter DownMyVid',
+      es: 'Contactar a DownMyVid',
+      ar: 'اتصل بفريق DownMyVid',
+    },
+  },
+  {
+    path: 'disclaimer',
+    priority: '0.6',
+    changefreq: 'monthly',
+    title: {
+      en: 'Disclaimer & DMCA Copyright Policy | DownMyVid',
+      fr: 'Avertissement & Politique DMCA | DownMyVid',
+      es: 'Descargo de Responsabilidad y Política DMCA | DownMyVid',
+      ar: 'إخلاء المسؤولية وسياسة حقوق النشر (DMCA) | DownMyVid',
+    },
+    desc: {
+      en: 'No media hosting policy, permitted personal use, non-affiliation statement, and DMCA takedown instructions for copyright holders.',
+      fr: 'Aucun hébergement média, usage personnel autorisé, indépendance des plateformes et procédure de retrait DMCA.',
+      es: 'Sin alojamiento multimedia, responsabilidad de uso permitido, no afiliación y contacto DMCA para titulares de derechos.',
+      ar: 'سياسة عدم استضافة الوسائط، الاستخدام المسموح به، عدم التبعية لأي منصة، وإرشادات الإبلاغ DMCA.',
+    },
+    h1: {
+      en: 'Disclaimer & DMCA Copyright Policy',
+      fr: 'Avertissement & Politique DMCA',
+      es: 'Descargo de Responsabilidad y Política DMCA',
+      ar: 'إخلاء المسؤولية وسياسة حقوق النشر (DMCA)',
+    },
+  },
+  {
     path: 'privacy',
+    priority: '0.5',
+    changefreq: 'monthly',
     title: {
       en: 'Privacy Policy | DownMyVid',
       fr: 'Politique de Confidentialité | DownMyVid',
@@ -373,40 +450,405 @@ const STATIC_ROUTES = [
       ar: 'سياسة الخصوصية | DownMyVid',
     },
     desc: {
-      en: 'DownMyVid privacy policy: 100% client-side privacy, zero user tracking, and zero media logging. Contact: privacy@downmyvid.com',
-      fr: 'Politique de confidentialité DownMyVid : respect absolu de la vie privée, aucun journal conservé.',
-      es: 'Política de privacidad de DownMyVid: cero rastreo, privacidad total y sin registro de medios.',
-      ar: 'سياسة الخصوصية في DownMyVid: حماية كاملة للخصوصية بدون تتبع أو تسجيل لبيانات المستخدمين.',
+      en: 'DownMyVid privacy policy: 100% client-side privacy, zero user tracking, Google AdSense cookie disclosures, and zero media logging. Contact: privacy@downmyvid.com',
+      fr: 'Politique de confidentialité DownMyVid : respect de la vie privée, aucun stockage média et transparence publicitaire.',
+      es: 'Política de privacidad de DownMyVid: cero rastreo personal, almacenamiento local y transparencia sobre cookies publicitarias.',
+      ar: 'سياسة الخصوصية في DownMyVid: حماية الخصوصية وعدم تخزين الملفات وتوضيح ملفات تعريف الارتباط للإعلانات.',
     },
     h1: {
       en: 'Privacy Policy',
-      fr: 'Politique de Confidentialité',
+      fr: 'Politique de confidentialité',
       es: 'Política de Privacidad',
       ar: 'سياسة الخصوصية',
     },
   },
   {
     path: 'terms',
+    priority: '0.5',
+    changefreq: 'monthly',
     title: {
       en: 'Terms of Service | DownMyVid',
-      fr: 'Conditions d\'Utilisation | DownMyVid',
+      fr: 'Conditions d’Utilisation | DownMyVid',
       es: 'Términos de Servicio | DownMyVid',
       ar: 'شروط الخدمة | DownMyVid',
     },
     desc: {
       en: 'Terms and conditions for using DownMyVid free social media downloader utilities. Contact: privacy@downmyvid.com',
-      fr: 'Conditions d\'utilisation du service de téléchargement gratuit DownMyVid.',
+      fr: 'Conditions d’utilisation des outils gratuits de téléchargement de vidéos DownMyVid.',
       es: 'Términos y condiciones para el uso de las herramientas gratuitas de DownMyVid.',
       ar: 'شروط وأحكام استخدام أدوات التنزيل المجانية من DownMyVid.',
     },
     h1: {
       en: 'Terms of Service',
-      fr: 'Conditions d\'Utilisation',
+      fr: 'Conditions d’utilisation',
       es: 'Términos de Servicio',
       ar: 'شروط الخدمة',
     },
   },
 ];
+
+const SHELL_LABELS = {
+  en: {
+    guides: 'Guides',
+    blog: 'Blog',
+    about: 'About Us',
+    contact: 'Contact Us',
+    disclaimer: 'Disclaimer &amp; DMCA',
+    terms: 'Terms of Service',
+    privacy: 'Privacy Policy',
+    rights: 'All rights reserved.',
+  },
+  fr: {
+    guides: 'Guides',
+    blog: 'Blog',
+    about: 'À propos',
+    contact: 'Nous contacter',
+    disclaimer: 'Avertissement &amp; DMCA',
+    terms: 'Conditions d’utilisation',
+    privacy: 'Politique de confidentialité',
+    rights: 'Tous droits réservés.',
+  },
+  es: {
+    guides: 'Guías',
+    blog: 'Blog',
+    about: 'Sobre nosotros',
+    contact: 'Contáctanos',
+    disclaimer: 'Descargo y DMCA',
+    terms: 'Términos de servicio',
+    privacy: 'Política de privacidad',
+    rights: 'Todos los derechos reservados.',
+  },
+  ar: {
+    guides: 'الدليل',
+    blog: 'المدونة',
+    about: 'معلومات عنا',
+    contact: 'اتصل بنا',
+    disclaimer: 'إخلاء المسؤولية و DMCA',
+    terms: 'شروط الخدمة',
+    privacy: 'سياسة الخصوصية',
+    rights: 'جميع الحقوق محفوظة.',
+  },
+};
+
+function wrapShellBodyHtml(mainContentHtml, lang) {
+  const prefix = lang === 'en' ? '' : `/${lang}`;
+  const sl = SHELL_LABELS[lang] || SHELL_LABELS.en;
+  return `
+        <div class="min-h-screen flex flex-col bg-[#f7f9f9] dark:bg-black text-[#0f1419] dark:text-white">
+          <header class="py-4 border-b border-[#cfd9de] dark:border-[#2f3336] bg-white/95 dark:bg-black/95">
+            <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+              <a href="${lang === 'en' ? '/' : `/${lang}`}" class="flex items-center gap-2 font-extrabold text-xl">
+                DownMy<span class="text-[#1d9bf0]">Vid</span>
+              </a>
+              <nav class="flex items-center gap-4 text-sm font-bold">
+                <a href="${prefix}/guides" class="hover:text-[#1d9bf0]">${sl.guides}</a>
+                <a href="${prefix}/blog" class="hover:text-[#1d9bf0]">${sl.blog}</a>
+              </nav>
+            </div>
+          </header>
+          ${mainContentHtml}
+          <footer class="py-8 border-t border-[#cfd9de] dark:border-[#2f3336] text-center text-xs text-[#536471] space-y-2">
+            <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+              <a href="${prefix}/about" class="hover:text-[#1d9bf0]">${sl.about}</a>
+              <a href="${prefix}/contact" class="hover:text-[#1d9bf0]">${sl.contact}</a>
+              <a href="${prefix}/disclaimer" class="hover:text-[#1d9bf0]">${sl.disclaimer}</a>
+              <a href="${prefix}/terms" class="hover:text-[#1d9bf0]">${sl.terms}</a>
+              <a href="${prefix}/privacy" class="hover:text-[#1d9bf0]">${sl.privacy}</a>
+            </div>
+            <p>© ${new Date().getFullYear()} DownMyVid. ${sl.rights}</p>
+          </footer>
+        </div>
+      `;
+}
+
+function getStaticTrustBodyHtml(routePath, lang, h1Text, description) {
+  const prefix = lang === 'en' ? '' : `/${lang}`;
+  const link = (p) => `${prefix}/${p}`;
+  const sl = SHELL_LABELS[lang] || SHELL_LABELS.en;
+
+  if (routePath === 'about') {
+    const content = {
+      en: {
+        s1Title: 'What DownMyVid Does',
+        s1Body: 'DownMyVid is a fast, free, privacy-first web utility for saving publicly accessible social media videos for personal offline viewing and creator reference—with zero sign-up and zero deceptive ad redirects.',
+        s2Title: 'Our Editorial Standards',
+        s2Body: `The <a href="${link('blog')}" class="text-[#1d9bf0] underline">DownMyVid Blog</a> publishes human-reviewed guides, creator-tool breakdowns, and social-platform workflow tutorials written by the DownMyVid Editorial Team.`,
+        s3Title: 'Independent Utility',
+        s3Body: 'DownMyVid is an independent tool not affiliated with X Corp, ByteDance, Google, or Meta.',
+        s4Title: 'Contact & Transparency Links',
+      },
+      fr: {
+        s1Title: 'Ce que fait DownMyVid',
+        s1Body: 'DownMyVid est un utilitaire web gratuit, rapide et respectueux de la vie privée permettant d’enregistrer des vidéos publiques pour un visionnage personnel hors ligne et la référence créateur, sans inscription.',
+        s2Title: 'Nos standards éditoriaux',
+        s2Body: `Le <a href="${link('blog')}" class="text-[#1d9bf0] underline">Blog DownMyVid</a> publie des guides vérifiés et des tutoriels rédigés par la rédaction DownMyVid.`,
+        s3Title: 'Utilitaire indépendant',
+        s3Body: 'DownMyVid est un outil indépendant non affilié à X Corp, ByteDance, Google ou Meta.',
+        s4Title: 'Liens de contact et de transparence',
+      },
+      es: {
+        s1Title: 'Qué hace DownMyVid',
+        s1Body: 'DownMyVid es una utilidad web rápida, gratuita y enfocada en la privacidad para guardar videos públicos de redes sociales para uso personal sin conexión, sin registro ni redirecciones engañosas.',
+        s2Title: 'Nuestros estándares editoriales',
+        s2Body: `El <a href="${link('blog')}" class="text-[#1d9bf0] underline">Blog de DownMyVid</a> publica guías revisadas por personas y tutoriales redactados por el Equipo Editorial de DownMyVid.`,
+        s3Title: 'Utilidad independiente',
+        s3Body: 'DownMyVid es una herramienta independiente no afiliada a X Corp, ByteDance, Google ni Meta.',
+        s4Title: 'Enlaces de contacto y transparencia',
+      },
+      ar: {
+        s1Title: 'ما الذي يقدمه DownMyVid',
+        s1Body: 'أداة ويب مجانية وسريعة تحترم خصوصيتك لحفظ مقاطع الفيديو العامة من منصات التواصل للمشاهدة الشخصية دون اتصال، بدون تسجيل أو روابط إعلانية مضللة.',
+        s2Title: 'معاييرنا التحريرية',
+        s2Body: `تنشر <a href="${link('blog')}" class="text-[#1d9bf0] underline">مدونة DownMyVid</a> أدلة مراجعة وشروحات تقنية يكتبها فريق التحرير في DownMyVid.`,
+        s3Title: 'أداة مستقلة',
+        s3Body: 'أداة DownMyVid مستقلة وغير تابعة لشركات X Corp أو ByteDance أو Google أو Meta.',
+        s4Title: 'روابط التواصل والشفافية',
+      },
+    }[lang];
+
+    return `
+      <main class="flex-1 py-10 px-4 max-w-4xl mx-auto text-left rtl:text-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">${escapeHtml(h1Text)}</h1>
+        <p class="text-[#536471] dark:text-[#8b98a5] mb-8">${escapeHtml(description)}</p>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s1Title}</h2><p>${content.s1Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s2Title}</h2><p>${content.s2Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s3Title}</h2><p>${content.s3Body}</p></section>
+        <section class="mb-6">
+          <h2 class="text-xl font-bold mb-3">${content.s4Title}</h2>
+          <ul class="flex flex-wrap gap-4 text-sm font-bold text-[#1d9bf0]">
+            <li><a href="${link('contact')}">${sl.contact}</a></li>
+            <li><a href="${link('disclaimer')}">${sl.disclaimer}</a></li>
+            <li><a href="${link('privacy')}">${sl.privacy}</a></li>
+            <li><a href="${link('terms')}">${sl.terms}</a></li>
+          </ul>
+        </section>
+      </main>`;
+  }
+
+  if (routePath === 'contact') {
+    const content = {
+      en: {
+        channelsTitle: 'Direct Contact Channels',
+        supportLabel: 'General Support',
+        privacyLabel: 'Privacy & DMCA Inquiries',
+        responseLabel: 'Expected Response Time',
+        responseVal: '24–48 business hours',
+        formTitle: 'Send Us a Message',
+        formDesc: 'Topics: General Support, Bug Report, Copyright / DMCA, Editorial / Press.',
+      },
+      fr: {
+        channelsTitle: 'Canaux de contact directs',
+        supportLabel: 'Support général',
+        privacyLabel: 'Confidentialité & DMCA',
+        responseLabel: 'Délai de réponse',
+        responseVal: '24 à 48 heures ouvrées',
+        formTitle: 'Envoyer un message',
+        formDesc: 'Sujets : Support général, Signalement de bug, Droits d’auteur / DMCA, Éditorial / Presse.',
+      },
+      es: {
+        channelsTitle: 'Canales de contacto directo',
+        supportLabel: 'Soporte general',
+        privacyLabel: 'Privacidad y DMCA',
+        responseLabel: 'Tiempo de respuesta',
+        responseVal: '24–48 horas hábiles',
+        formTitle: 'Envíanos un mensaje',
+        formDesc: 'Temas: Soporte general, Reporte de error, Derechos de autor / DMCA, Editorial / Prensa.',
+      },
+      ar: {
+        channelsTitle: 'قنوات التواصل المباشرة',
+        supportLabel: 'الدعم العام',
+        privacyLabel: 'الخصوصية وحقوق النشر (DMCA)',
+        responseLabel: 'وقت الاستجابة المتوقع',
+        responseVal: 'خلال 24 إلى 48 ساعة عمل',
+        formTitle: 'أرسل لنا رسالة',
+        formDesc: 'الموضوعات: دعم عام، الإبلاغ عن خطأ، حقوق النشر / DMCA، التحرير والصحافة.',
+      },
+    }[lang];
+
+    return `
+      <main class="flex-1 py-10 px-4 max-w-4xl mx-auto text-left rtl:text-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">${escapeHtml(h1Text)}</h1>
+        <p class="text-[#536471] dark:text-[#8b98a5] mb-8">${escapeHtml(description)}</p>
+        <section class="mb-6">
+          <h2 class="text-xl font-bold mb-3">${content.channelsTitle}</h2>
+          <p class="mb-2"><strong>${content.supportLabel}:</strong> <a href="mailto:support@downmyvid.com" class="text-[#1d9bf0] underline">support@downmyvid.com</a></p>
+          <p class="mb-2"><strong>${content.privacyLabel}:</strong> <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a></p>
+          <p><strong>${content.responseLabel}:</strong> ${content.responseVal}</p>
+        </section>
+        <section class="mb-6">
+          <h2 class="text-xl font-bold mb-2">${content.formTitle}</h2>
+          <p class="mb-4">${content.formDesc}</p>
+          <p><a href="${link('about')}" class="text-[#1d9bf0] underline">${sl.about}</a> · <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a> · <a href="${link('privacy')}" class="text-[#1d9bf0] underline">${sl.privacy}</a></p>
+        </section>
+      </main>`;
+  }
+
+  if (routePath === 'disclaimer') {
+    const content = {
+      en: {
+        s1Title: 'No Media Hosting',
+        s1Body: 'DownMyVid does not host, store, or cache copyrighted video or audio files on its servers. All downloads are retrieved directly from publicly accessible third-party URLs requested by the user.',
+        s2Title: 'Permitted Use & User Responsibility',
+        s2Body: 'Users are solely responsible for ensuring they have the right or permission to download and use any content (e.g., their own content, Creative Commons / public domain media, or authorized personal offline viewing) and must comply with all applicable copyright laws and platform terms.',
+        s3Title: 'Non-Affiliation',
+        s3Body: 'DownMyVid is an independent utility and is not endorsed by or affiliated with X (Twitter), TikTok (ByteDance), YouTube (Google), Instagram, Facebook, or Threads (Meta).',
+        s4Title: 'DMCA Takedown & Rights-Holder Contact',
+        s4Body: 'Copyright owners may report concerns with specific URLs and ownership details to <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a> for prompt review.',
+      },
+      fr: {
+        s1Title: 'Aucun hébergement de médias',
+        s1Body: 'DownMyVid n’héberge, ne stocke et ne met en cache aucun fichier vidéo ou audio protégé sur ses serveurs. Tous les téléchargements sont extraits directement depuis les URL publiques demandées.',
+        s2Title: 'Utilisation autorisée et responsabilité',
+        s2Body: 'L’utilisateur est seul responsable de vérifier qu’il dispose des droits nécessaires pour télécharger tout contenu et doit respecter les lois sur le droit d’auteur.',
+        s3Title: 'Absence d’affiliation',
+        s3Body: 'DownMyVid est un outil indépendant non affilié à X (Twitter), TikTok (ByteDance), YouTube (Google), Instagram, Facebook ou Threads (Meta).',
+        s4Title: 'Procédure DMCA & Contact ayants droit',
+        s4Body: 'Les titulaires de droits peuvent signaler toute demande avec les URL exactes à <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+      es: {
+        s1Title: 'Sin alojamiento de archivos multimedia',
+        s1Body: 'DownMyVid no aloja, almacena ni guarda en caché archivos de video o audio protegidos en sus servidores. Las descargas se obtienen directamente de URLs públicas de terceros.',
+        s2Title: 'Uso permitido y responsabilidad del usuario',
+        s2Body: 'Los usuarios son responsables de contar con el derecho o permiso necesario para descargar cualquier contenido y cumplir con las leyes de derechos de autor.',
+        s3Title: 'No afiliación',
+        s3Body: 'DownMyVid es una herramienta independiente no afiliada a X (Twitter), TikTok (ByteDance), YouTube (Google), Instagram, Facebook ni Threads (Meta).',
+        s4Title: 'Contacto DMCA y titulares de derechos',
+        s4Body: 'Los titulares de derechos pueden enviar avisos con las URLs y prueba de titularidad a <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+      ar: {
+        s1Title: 'عدم استضافة أي ملفات وسائط',
+        s1Body: 'لا يستضيف موقع DownMyVid ولا يخزن أو يحفظ مؤقتاً أي ملفات فيديو أو صوت على خوادمه؛ بل يتم جلب التنزيلات مباشرة من الروابط العامة.',
+        s2Title: 'الاستخدام المصرح به ومسؤولية المستخدم',
+        s2Body: 'يتحمل المستخدم وحده مسؤولية التأكد من امتلاك الحق القانوني أو الإذن لتنزيل المحتوى والالتزام بقوانين حقوق النشر.',
+        s3Title: 'عدم الانتماء أو التبعية',
+        s3Body: 'أداة DownMyVid مستقلة وغير تابعة لمنصات X (تويتر) أو تيك توك أو يوتيوب أو إنستغرام أو فيسبوك أو ثريدز.',
+        s4Title: 'إخطارات DMCA والتواصل لأصحاب الحقوق',
+        s4Body: 'يمكن لأصحاب الحقوق التواصل لإرسال طلبات الإزالة والروابط المحددة عبر <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+    }[lang];
+
+    return `
+      <main class="flex-1 py-10 px-4 max-w-4xl mx-auto text-left rtl:text-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">${escapeHtml(h1Text)}</h1>
+        <p class="text-[#536471] dark:text-[#8b98a5] mb-8">${escapeHtml(description)}</p>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s1Title}</h2><p>${content.s1Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s2Title}</h2><p>${content.s2Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s3Title}</h2><p>${content.s3Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s4Title}</h2><p>${content.s4Body}</p><p class="mt-3"><a href="${link('contact')}" class="text-[#1d9bf0] underline">${sl.contact}</a> · <a href="${link('terms')}" class="text-[#1d9bf0] underline">${sl.terms}</a></p></section>
+      </main>`;
+  }
+
+  if (routePath === 'privacy') {
+    const content = {
+      en: {
+        s1Title: 'Our Privacy-First Commitment',
+        s1Body: 'DownMyVid does not require registration, does not build user profiles, and never stores media files on its servers.',
+        s2Title: 'Local Storage & Browser Preferences',
+        s2Body: 'Essential browser localStorage is used strictly on your device for theme mode, language selection, cookie consent choice, and local download history.',
+        s3Title: 'Advertising & Third-Party Cookies',
+        s3P1: 'Third-party vendors, including Google (Google AdSense), may use cookies to serve ads based on a user’s prior visits to this website or other websites.',
+        s3P2: 'Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to DownMyVid and/or other sites on the Internet.',
+        s3P3: 'Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer" class="text-[#1d9bf0] underline">Google Ads Settings (https://adssettings.google.com)</a> or <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" class="text-[#1d9bf0] underline">https://www.aboutads.info/choices/</a>.',
+        s4Title: 'Privacy Inquiries & Contact',
+        s4Body: 'For privacy requests or data questions, email <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+      fr: {
+        s1Title: 'Notre engagement axé sur la confidentialité',
+        s1Body: 'DownMyVid ne demande aucune inscription, ne crée aucun profil utilisateur et ne stocke aucun média sur ses serveurs.',
+        s2Title: 'Stockage local et préférences du navigateur',
+        s2Body: 'Le stockage localStorage sert uniquement à mémoriser votre thème, langue, choix de cookies et historique local.',
+        s3Title: 'Publicité et cookies tiers',
+        s3P1: 'Des fournisseurs tiers, y compris Google (Google AdSense), peuvent utiliser des cookies pour diffuser des annonces en fonction des visites antérieures sur ce site ou sur d’autres sites.',
+        s3P2: 'L’utilisation de cookies publicitaires par Google permet de diffuser des annonces basées sur la navigation.',
+        s3P3: 'Vous pouvez désactiver la publicité personnalisée via <a href="https://adssettings.google.com" rel="noopener noreferrer" class="text-[#1d9bf0] underline">Paramètres des annonces Google</a> ou <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" class="text-[#1d9bf0] underline">aboutads.info/choices</a>.',
+        s4Title: 'Contact et demandes liées à la confidentialité',
+        s4Body: 'Pour toute demande liée à la confidentialité, écrivez à <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+      es: {
+        s1Title: 'Nuestro compromiso con la privacidad',
+        s1Body: 'DownMyVid no solicita registro, no crea perfiles de usuario y nunca almacena archivos multimedia en sus servidores.',
+        s2Title: 'Almacenamiento local y preferencias',
+        s2Body: 'El almacenamiento localStorage se usa únicamente en tu navegador para recordar tu tema, idioma, consentimiento e historial local.',
+        s3Title: 'Publicidad y cookies de terceros',
+        s3P1: 'Los proveedores externos, incluido Google (Google AdSense), pueden utilizar cookies para publicar anuncios basados en visitas anteriores a este sitio o a otros sitios web.',
+        s3P2: 'El uso de cookies publicitarias por parte de Google permite mostrar anuncios basados en tu visita.',
+        s3P3: 'Puedes desactivar la publicidad personalizada en <a href="https://adssettings.google.com" rel="noopener noreferrer" class="text-[#1d9bf0] underline">Configuración de anuncios de Google</a> o <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" class="text-[#1d9bf0] underline">aboutads.info/choices</a>.',
+        s4Title: 'Contacto sobre privacidad',
+        s4Body: 'Para consultas de privacidad, escribe a <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+      ar: {
+        s1Title: 'التزامنا بحماية خصوصيتك',
+        s1Body: 'لا يتطلب DownMyVid أي تسجيل ولا ينشئ ملفات مستخدمين ولا يخزن الوسائط على خوادمه.',
+        s2Title: 'التخزين المحلي وتفضيلات المتصفح',
+        s2Body: 'يُستخدم localStorage على جهازك فقط لحفظ المظهر واللغة واختيار الكوكيز وسجل التنزيلات المحلي.',
+        s3Title: 'الإعلانات وملفات تعريف الارتباط التابعة لجهات خارجية',
+        s3P1: 'قد يستخدم الموردون الخارجيون، بمن فيهم Google (Google AdSense)، ملفات تعريف الارتباط لعرض الإعلانات بناءً على زيارات المستخدم السابقة.',
+        s3P2: 'يتيح استخدام Google لملفات تعريف الارتباط الإعلانية عرض إعلانات مخصصة بناءً على زيارات الموقع.',
+        s3P3: 'يمكن إلغاء الاشتراك عبر <a href="https://adssettings.google.com" rel="noopener noreferrer" class="text-[#1d9bf0] underline">إعدادات إعلانات Google</a> أو <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" class="text-[#1d9bf0] underline">aboutads.info/choices</a>.',
+        s4Title: 'التواصل بخصوص الخصوصية',
+        s4Body: 'للاستفسارات المتعلقة بالخصوصية، تواصل عبر <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a>.',
+      },
+    }[lang];
+
+    return `
+      <main class="flex-1 py-10 px-4 max-w-4xl mx-auto text-left rtl:text-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">${escapeHtml(h1Text)}</h1>
+        <p class="text-[#536471] dark:text-[#8b98a5] mb-8">${escapeHtml(description)}</p>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s1Title}</h2><p>${content.s1Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s2Title}</h2><p>${content.s2Body}</p></section>
+        <section class="mb-6">
+          <h2 class="text-xl font-bold mb-2">${content.s3Title}</h2>
+          <p class="mb-2">${content.s3P1}</p>
+          <p class="mb-2">${content.s3P2}</p>
+          <p>${content.s3P3}</p>
+        </section>
+        <section class="mb-6">
+          <h2 class="text-xl font-bold mb-2">${content.s4Title}</h2>
+          <p>${content.s4Body}</p>
+          <p class="mt-3"><a href="${link('about')}" class="text-[#1d9bf0] underline">${sl.about}</a> · <a href="${link('contact')}" class="text-[#1d9bf0] underline">${sl.contact}</a> · <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a> · <a href="${link('terms')}" class="text-[#1d9bf0] underline">${sl.terms}</a></p>
+        </section>
+      </main>`;
+  }
+
+  if (routePath === 'terms') {
+    const content = {
+      en: {
+        s1Title: 'Nature &amp; Purpose of the Service',
+        s1Body: 'DownMyVid is a free, client-oriented utility for downloading publicly accessible media for personal offline viewing and fair use.',
+        s2Title: 'DMCA &amp; Copyright Inquiries',
+        s2Body: `Contact <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a> or visit <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a>.`,
+      },
+      fr: {
+        s1Title: 'Nature et objet du service',
+        s1Body: 'DownMyVid est un utilitaire gratuit permettant de télécharger des médias publiquement accessibles pour un usage personnel hors ligne.',
+        s2Title: 'Demandes DMCA et droits d’auteur',
+        s2Body: `Contactez <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a> ou consultez <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a>.`,
+      },
+      es: {
+        s1Title: 'Naturaleza y propósito del servicio',
+        s1Body: 'DownMyVid es una utilidad gratuita para descargar contenido multimedia público para referencia personal sin conexión.',
+        s2Title: 'Consultas DMCA y derechos de autor',
+        s2Body: `Escríbenos a <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a> o visita <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a>.`,
+      },
+      ar: {
+        s1Title: 'طبيعة الخدمة والغرض منها',
+        s1Body: 'DownMyVid هي أداة مجانية تتيح تنزيل الوسائط المتاحة للجمهور للاستخدام الشخصي دون اتصال.',
+        s2Title: 'إخطارات حقوق النشر و DMCA',
+        s2Body: `راسلنا عبر <a href="mailto:privacy@downmyvid.com" class="text-[#1d9bf0] underline">privacy@downmyvid.com</a> أو زر <a href="${link('disclaimer')}" class="text-[#1d9bf0] underline">${sl.disclaimer}</a>.`,
+      },
+    }[lang];
+
+    return `
+      <main class="flex-1 py-10 px-4 max-w-4xl mx-auto text-left rtl:text-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">${escapeHtml(h1Text)}</h1>
+        <p class="text-[#536471] dark:text-[#8b98a5] mb-8">${escapeHtml(description)}</p>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s1Title}</h2><p>${content.s1Body}</p></section>
+        <section class="mb-6"><h2 class="text-xl font-bold mb-2">${content.s2Title}</h2><p>${content.s2Body}</p></section>
+      </main>`;
+  }
+
+  return null;
+}
 
 // Helper to escape HTML characters
 function escapeHtml(str) {
@@ -604,12 +1046,17 @@ async function run() {
 
   const LANGS = ['en', 'fr', 'es', 'ar'];
 
-  // A. Pre-render Static Pages (Home, Guides, Blog, Privacy, Terms)
+  // A. Pre-render Static Pages (Home, Guides, Blog, About, Contact, Disclaimer, Privacy, Terms)
   for (const route of STATIC_ROUTES) {
     const isHome = route.path === '';
     const isBlogIndex = route.path === 'blog';
     const canonical = isHome ? `${BASE_URL}/` : `${BASE_URL}/${route.path}`;
-    registerSitemapUrl(canonical, route.path, isHome ? '1.0' : '0.8', isHome ? 'daily' : 'weekly');
+    registerSitemapUrl(
+      canonical,
+      route.path,
+      route.priority || (isHome ? '1.0' : '0.8'),
+      route.changefreq || (isHome ? 'daily' : 'weekly')
+    );
 
     for (const lang of LANGS) {
       const localizedPath = lang === 'en' ? route.path : route.path ? `${lang}/${route.path}` : lang;
@@ -619,9 +1066,12 @@ async function run() {
       const description = route.desc[lang] || route.desc.en;
       const h1Text = route.h1[lang] || route.h1.en;
 
-      let mainContentHtml = `
+      const trustHtml = getStaticTrustBodyHtml(route.path, lang, h1Text, description);
+      let mainContentHtml =
+        trustHtml ||
+        `
           <main class="flex-1 py-12 px-4 max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(h1Text)}</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold mb-4">${escapeHtml(h1Text)}</h1>
             <p class="text-[#536471] dark:text-[#8b98a5] text-base mb-8 max-w-2xl mx-auto">${escapeHtml(description)}</p>
           </main>`;
 
@@ -723,25 +1173,7 @@ async function run() {
         ];
       }
 
-      const bodyHtml = `
-        <div class="min-h-screen flex flex-col bg-[#f7f9f9] dark:bg-black text-[#0f1419] dark:text-white">
-          <header class="py-4 border-b border-[#cfd9de] dark:border-[#2f3336] bg-white/95 dark:bg-black/95">
-            <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
-              <a href="${lang === 'en' ? '/' : `/${lang}`}" class="flex items-center gap-2 font-black text-xl">
-                DownMy<span class="text-[#1d9bf0]">Vid</span>
-              </a>
-              <nav class="flex items-center gap-4 text-sm font-bold">
-                <a href="${lang === 'en' ? '/guides' : `/${lang}/guides`}" class="hover:text-[#1d9bf0]">Guides</a>
-                <a href="${lang === 'en' ? '/blog' : `/${lang}/blog`}" class="hover:text-[#1d9bf0]">Blog</a>
-              </nav>
-            </div>
-          </header>
-          ${mainContentHtml}
-          <footer class="py-8 border-t border-[#cfd9de] dark:border-[#2f3336] text-center text-xs text-[#536471]">
-            <p>© ${new Date().getFullYear()} DownMyVid. All rights reserved.</p>
-          </footer>
-        </div>
-      `;
+      const bodyHtml = wrapShellBodyHtml(mainContentHtml, lang);
 
       const html = buildHtmlPage(baseTemplate, {
         title,
@@ -771,28 +1203,14 @@ async function run() {
       const title = plat.title[lang] || plat.title.en;
       const description = plat.desc[lang] || plat.desc.en;
 
-      const bodyHtml = `
-        <div class="min-h-screen flex flex-col bg-[#f7f9f9] dark:bg-black text-[#0f1419] dark:text-white">
-          <header class="py-4 border-b border-[#cfd9de] dark:border-[#2f3336] bg-white/95 dark:bg-black/95">
-            <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
-              <a href="${lang === 'en' ? '/' : `/${lang}`}" class="flex items-center gap-2 font-black text-xl">
-                DownMy<span class="text-[#1d9bf0]">Vid</span>
-              </a>
-              <nav class="flex items-center gap-4 text-sm font-bold">
-                <a href="${lang === 'en' ? '/guides' : `/${lang}/guides`}" class="hover:text-[#1d9bf0]">Guides</a>
-                <a href="${lang === 'en' ? '/blog' : `/${lang}/blog`}" class="hover:text-[#1d9bf0]">Blog</a>
-              </nav>
-            </div>
-          </header>
+      const bodyHtml = wrapShellBodyHtml(
+        `
           <main class="flex-1 py-12 px-4 max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl sm:text-5xl font-black mb-4">${escapeHtml(title)}</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold mb-4">${escapeHtml(title)}</h1>
             <p class="text-[#536471] dark:text-[#8b98a5] text-base mb-8 max-w-2xl mx-auto">${escapeHtml(description)}</p>
-          </main>
-          <footer class="py-8 border-t border-[#cfd9de] dark:border-[#2f3336] text-center text-xs text-[#536471]">
-            <p>© ${new Date().getFullYear()} DownMyVid. All rights reserved.</p>
-          </footer>
-        </div>
-      `;
+          </main>`,
+        lang
+      );
 
       const jsonLd = [
         {

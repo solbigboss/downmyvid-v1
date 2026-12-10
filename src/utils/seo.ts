@@ -95,13 +95,115 @@ export function updatePageSeo(params: {
       relativePath = 'blog';
     }
   } else if (activeTab === 'terms') {
-    title = 'Terms of Service | DownMyVid';
-    description = 'Terms and conditions for using DownMyVid free social media downloader utilities.';
+    const map: Record<Language, { title: string; desc: string }> = {
+      en: {
+        title: 'Terms of Service | DownMyVid',
+        desc: 'Terms and conditions for using DownMyVid free social media downloader utilities.',
+      },
+      fr: {
+        title: 'Conditions d’Utilisation | DownMyVid',
+        desc: 'Conditions d’utilisation des outils gratuits de téléchargement de vidéos DownMyVid.',
+      },
+      es: {
+        title: 'Términos de Servicio | DownMyVid',
+        desc: 'Términos y condiciones para el uso de las herramientas gratuitas de DownMyVid.',
+      },
+      ar: {
+        title: 'شروط الخدمة | DownMyVid',
+        desc: 'شروط وأحكام استخدام أدوات التنزيل المجانية من DownMyVid.',
+      },
+    };
+    title = map[lang].title;
+    description = map[lang].desc;
     relativePath = 'terms';
   } else if (activeTab === 'privacy') {
-    title = 'Privacy Policy | DownMyVid';
-    description = 'DownMyVid privacy policy: 100% client-side privacy, zero user tracking, and zero media logging.';
+    const map: Record<Language, { title: string; desc: string }> = {
+      en: {
+        title: 'Privacy Policy | DownMyVid',
+        desc: 'DownMyVid privacy policy: 100% client-side privacy, zero user tracking, Google AdSense cookie disclosures, and zero media logging.',
+      },
+      fr: {
+        title: 'Politique de Confidentialité | DownMyVid',
+        desc: 'Politique de confidentialité DownMyVid : respect de la vie privée, aucun stockage média et transparence publicitaire.',
+      },
+      es: {
+        title: 'Política de Privacidad | DownMyVid',
+        desc: 'Política de privacidad de DownMyVid: cero rastreo personal, almacenamiento local y transparencia sobre cookies publicitarias.',
+      },
+      ar: {
+        title: 'سياسة الخصوصية | DownMyVid',
+        desc: 'سياسة الخصوصية في DownMyVid: حماية الخصوصية وعدم تخزين الملفات وتوضيح ملفات تعريف الارتباط للإعلانات.',
+      },
+    };
+    title = map[lang].title;
+    description = map[lang].desc;
     relativePath = 'privacy';
+  } else if (activeTab === 'about') {
+    const map: Record<Language, { title: string; desc: string }> = {
+      en: {
+        title: 'About DownMyVid | Privacy-First Social Video Utility & Editorial Team',
+        desc: 'Learn what DownMyVid does, our editorial standards, independent status, and direct transparency links.',
+      },
+      fr: {
+        title: 'À propos de DownMyVid | Utilitaire vidéo & équipe éditoriale',
+        desc: 'Découvrez la mission de DownMyVid, nos standards éditoriaux, notre indépendance et nos pages légales.',
+      },
+      es: {
+        title: 'Sobre DownMyVid | Utilidad de video y equipo editorial',
+        desc: 'Conoce qué hace DownMyVid, nuestros estándares editoriales, independencia y enlaces de transparencia.',
+      },
+      ar: {
+        title: 'حول DownMyVid | أداة تحميل الفيديو ومعاييرنا التحريرية',
+        desc: 'تعرّف على رسالة DownMyVid ومعايير النشر التحريرية واستقلالية الخدمة وروابط الشفافية.',
+      },
+    };
+    title = map[lang].title;
+    description = map[lang].desc;
+    relativePath = 'about';
+  } else if (activeTab === 'contact') {
+    const map: Record<Language, { title: string; desc: string }> = {
+      en: {
+        title: 'Contact DownMyVid | Support, Privacy & DMCA Inquiries',
+        desc: 'Reach DownMyVid Support (support@downmyvid.com) or Privacy & DMCA Compliance (privacy@downmyvid.com). Response within 24–48 business hours.',
+      },
+      fr: {
+        title: 'Contacter DownMyVid | Support, Confidentialité & DMCA',
+        desc: 'Contactez le support DownMyVid (support@downmyvid.com) ou le service confidentialité/DMCA (privacy@downmyvid.com).',
+      },
+      es: {
+        title: 'Contactar a DownMyVid | Soporte, Privacidad y DMCA',
+        desc: 'Escríbenos a support@downmyvid.com o privacy@downmyvid.com para soporte, privacidad o avisos DMCA.',
+      },
+      ar: {
+        title: 'اتصل بفريق DownMyVid | الدعم العام والخصوصية و DMCA',
+        desc: 'تواصل معنا عبر support@downmyvid.com أو privacy@downmyvid.com لاستفسارات الدعم والخصوصية وحقوق النشر.',
+      },
+    };
+    title = map[lang].title;
+    description = map[lang].desc;
+    relativePath = 'contact';
+  } else if (activeTab === 'disclaimer') {
+    const map: Record<Language, { title: string; desc: string }> = {
+      en: {
+        title: 'Disclaimer & DMCA Copyright Policy | DownMyVid',
+        desc: 'No media hosting policy, permitted personal use, non-affiliation statement, and DMCA takedown instructions for copyright holders.',
+      },
+      fr: {
+        title: 'Avertissement & Politique DMCA | DownMyVid',
+        desc: 'Aucun hébergement média, usage personnel autorisé, indépendance des plateformes et procédure de retrait DMCA.',
+      },
+      es: {
+        title: 'Descargo de Responsabilidad y Política DMCA | DownMyVid',
+        desc: 'Sin alojamiento multimedia, responsabilidad de uso permitido, no afiliación y contacto DMCA para titulares de derechos.',
+      },
+      ar: {
+        title: 'إخلاء المسؤولية وسياسة حقوق النشر (DMCA) | DownMyVid',
+        desc: 'سياسة عدم استضافة الوسائط، الاستخدام المسموح به، عدم التبعية لأي منصة، وإرشادات الإبلاغ DMCA.',
+      },
+    };
+    title = map[lang].title;
+    description = map[lang].desc;
+    relativePath = 'disclaimer';
   } else if (activeTab === 'history') {
     title = 'Saved Downloads | DownMyVid';
     description = 'View your recent local downloads and saved videos.';
@@ -302,8 +404,23 @@ export function updatePageSeo(params: {
         { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl },
       ],
     });
-  } else if (activeTab === 'guides' || activeTab === 'privacy' || activeTab === 'terms') {
-    const pageName = activeTab === 'guides' ? 'Guides' : activeTab === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
+  } else if (
+    activeTab === 'guides' ||
+    activeTab === 'privacy' ||
+    activeTab === 'terms' ||
+    activeTab === 'about' ||
+    activeTab === 'contact' ||
+    activeTab === 'disclaimer'
+  ) {
+    const pageNameMap: Record<'guides' | 'privacy' | 'terms' | 'about' | 'contact' | 'disclaimer', string> = {
+      guides: 'Guides',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Service',
+      about: 'About DownMyVid',
+      contact: 'Contact DownMyVid',
+      disclaimer: 'Disclaimer & DMCA Copyright Policy',
+    };
+    const pageName = pageNameMap[activeTab];
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
